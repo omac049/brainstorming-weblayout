@@ -4,7 +4,6 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import {
   BookOpen,
   Briefcase,
-  Calculator,
   CalendarDays,
   ChevronDown,
   Clock,
@@ -91,13 +90,20 @@ interface AreaMeta {
 
 const AREAS: AreaMeta[] = [
   { id: "business", label: "Business", icon: Briefcase },
-  { id: "accounting-finance", label: "Accounting & Finance", icon: Calculator },
   { id: "criminal-justice", label: "Criminal Justice", icon: Scale },
   { id: "education", label: "Education", icon: GraduationCap },
   { id: "health-care", label: "Health Care", icon: HeartPulse },
-  { id: "information-technology", label: "Information Technology", icon: Monitor },
+  {
+    id: "information-technology",
+    label: "Information Technology",
+    icon: Monitor,
+  },
   { id: "liberal-arts", label: "Liberal Arts", icon: BookOpen },
-  { id: "social-behavioral", label: "Social & Behavioral Science", icon: Users },
+  {
+    id: "social-behavioral",
+    label: "Social & Behavioral Science",
+    icon: Users,
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -146,11 +152,17 @@ function ProgramDetailPanel({
             </div>
             <div>
               <dt className="text-xs font-medium text-uagc-gray/60">Credits</dt>
-              <dd className="font-semibold text-uagc-navy">{program.credits}</dd>
+              <dd className="font-semibold text-uagc-navy">
+                {program.credits}
+              </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-uagc-gray/60">Duration</dt>
-              <dd className="font-semibold text-uagc-navy">{program.duration}</dd>
+              <dt className="text-xs font-medium text-uagc-gray/60">
+                Duration
+              </dt>
+              <dd className="font-semibold text-uagc-navy">
+                {program.duration}
+              </dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-uagc-gray/60">Format</dt>
@@ -158,7 +170,9 @@ function ProgramDetailPanel({
             </div>
             {program.accreditations && program.accreditations.length > 0 && (
               <div>
-                <dt className="text-xs font-medium text-uagc-gray/60">Accreditation</dt>
+                <dt className="text-xs font-medium text-uagc-gray/60">
+                  Accreditation
+                </dt>
                 <dd className="space-y-0.5">
                   {program.accreditations.map((a) => (
                     <span
@@ -196,14 +210,17 @@ function ProgramDetailPanel({
                 <span className="font-semibold text-uagc-navy">
                   {career.title}
                 </span>
-                <span className="ml-1.5 text-xs font-medium text-uagc-gray/70">
-                  {career.salaryRange}
-                </span>
+                {career.salaryRange ? (
+                  <span className="ml-1.5 text-xs font-medium text-uagc-gray/70">
+                    {career.salaryRange}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
           <p className="text-xs leading-tight text-uagc-gray/50">
-            Salary ranges are national medians and vary by location and experience.
+            Salary ranges are national medians and vary by location and
+            experience.
           </p>
         </div>
 
@@ -417,27 +434,29 @@ export function ProgramExplorer({
     return counts;
   }, [programs]);
 
-  const handleToggle = useCallback((program: ProgramDetail) => {
-    if (onProgramSelect) {
-      onProgramSelect(program);
-    } else {
-      setExpandedProgram((prev) => (prev === program.name ? null : program.name));
-    }
-  }, [onProgramSelect]);
+  const handleToggle = useCallback(
+    (program: ProgramDetail) => {
+      if (onProgramSelect) {
+        onProgramSelect(program);
+      } else {
+        setExpandedProgram((prev) =>
+          prev === program.name ? null : program.name,
+        );
+      }
+    },
+    [onProgramSelect],
+  );
 
   return (
-    <section
-      id="programs"
-      className={cn("section-pad bg-white", className)}
-    >
+    <section id="programs" className={cn("section-pad bg-white", className)}>
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="mb-5 sm:mb-6">
           <span aria-hidden className="mb-3 accent-bar" />
           <h2 className="type-h2 text-uagc-navy">{heading}</h2>
           <p className="mt-2 text-base text-uagc-gray sm:text-lg">
-            {programs.length}+ programs across {AREAS.length} areas of study
-            &mdash; click any program for career paths, courses, and details.
+            50+ programs across {AREAS.length} areas of study &mdash; click any
+            program for career paths, courses, and details.
           </p>
           <UpcomingStartDates
             dates={startDates}
@@ -647,7 +666,8 @@ export function ProgramExplorer({
           )}
 
           {filtered.map((program, idx) => {
-            const hiddenOnMobile = !showAllMobile && idx >= MOBILE_INITIAL_COUNT;
+            const hiddenOnMobile =
+              !showAllMobile && idx >= MOBILE_INITIAL_COUNT;
             return (
               <div
                 key={program.name}
@@ -657,7 +677,9 @@ export function ProgramExplorer({
                   program={program}
                   areaFilter={areaFilter}
                   compact={compact}
-                  isExpanded={!onProgramSelect && expandedProgram === program.name}
+                  isExpanded={
+                    !onProgramSelect && expandedProgram === program.name
+                  }
                   startDates={startDates}
                   onToggle={() => handleToggle(program)}
                 />
@@ -681,7 +703,7 @@ export function ProgramExplorer({
         {/* Bottom info bar */}
         <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
           <p className="text-sm font-medium text-uagc-navy">
-            {programs.length}+ programs &middot; All WSCUC accredited &middot; $0
+            50+ programs &middot; UAGC is WSCUC Accredited &middot; $0
             application fee &middot; No obligation
           </p>
           <p className="text-xs text-uagc-gray">

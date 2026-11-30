@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omar Project (OP) Landing Page Test — Developer Setup Brief | UAGC</title>
-<meta name="description" content="Developer setup brief for the Omar Project landing page test: request-info-v5, degree-programs-v7, and online-college-courses-v5 each vs their own -op (optimized) version. URLs, baseline, page build, Optimizely, measurement, QA, calendar.">
+<meta name="description" content="Developer setup brief for the Omar Project landing page test: online-programs-v8, request-info-v5, and online-programs-v7 against one optimized page. URLs, baseline, page build, Optimizely, measurement, QA, calendar.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="UAGC Project Groundwork">
 <meta name="theme-color" content="#0C234B">
 <link rel="canonical" href="https://omac049.github.io/brainstorming-weblayout/output/briefs/2026-11-16-omar-landing-page-test-brief.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Omar Project (OP) Landing Page Test — Developer Setup Brief">
-<meta property="og:description" content="Three Omar Project pages, each tested against its own -op (optimized) version.">
+<meta property="og:description" content="Three high-volume channel pages tested against one optimized variation.">
 <meta property="og:url" content="https://omac049.github.io/brainstorming-weblayout/output/briefs/2026-11-16-omar-landing-page-test-brief.html">
 <meta property="og:site_name" content="Project Groundwork">
 <meta name="twitter:card" content="summary">
@@ -21,15 +21,13 @@
   "@type": "TechArticle",
   "headline": "Omar Project (OP) landing page test — developer setup",
   "datePublished": "2026-11-16",
-  "dateModified": "2026-11-24",
+  "dateModified": "2026-11-30",
   "author": { "@type": "Organization", "name": "UAGC Project Groundwork" },
   "about": [
+    "https://www.uagc.edu/success/online-programs-v8",
     "https://www.uagc.edu/success/request-info-v5",
-    "https://www.uagc.edu/success/degree-programs-v7",
-    "https://www.uagc.edu/success/online-college-courses-v5",
-    "https://www.uagc.edu/success/request-info-op",
-    "https://www.uagc.edu/success/degree-programs-op",
-    "https://www.uagc.edu/success/online-college-courses-op"
+    "https://www.uagc.edu/success/online-programs-v7",
+    "https://www.uagc.edu/success/request-info-optimized"
   ],
   "inLanguage": "en-US"
 }
@@ -303,12 +301,12 @@
   <article class="page">
     <header>
       <p class="eyebrow">University of Arizona Global Campus · Developer setup brief</p>
-      <h1>Three Pages, Each Against Its Own Optimized Version</h1>
-      <p class="asof">As of November 24, 2026 · Confidential</p>
+      <h1>Three Channel Pages, One Optimized Version</h1>
+      <p class="asof">As of November 30, 2026 · Confidential</p>
       <p class="subhead">
-        Drop the version number and add <code>-op</code> (<code>op</code> means optimized).
-        The original page stays the control. The <code>-op</code> page is the variation.
-        Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
+        Test the three live pages that already have volume, one per channel.
+        All three use the same variation: <code>/success/request-info-optimized</code>.
+        Omar owns the page and Optimizely. Kevin owns traffic. Eric locks the scorecard.
       </p>
       <div class="facts" aria-label="Brief summary">
         <div class="fact"><span class="k">How long</span><span class="v">About 28 days</span></div>
@@ -322,9 +320,10 @@
       <nav class="toc" aria-label="On this page">
         <a href="#urls">The three tests</a>
         <a href="#win">How we win</a>
-        <a href="#baseline">October numbers</a>
-        <a href="#traffic">Open decision</a>
+        <a href="#baseline">November volume</a>
+        <a href="#traffic">Why these three</a>
         <a href="#page-build">What to build</a>
+        <a href="#program-explorer">Program Explorer</a>
         <a href="#optimizely">Optimizely</a>
         <a href="#qa">QA</a>
         <a href="#measurement">Scorecard</a>
@@ -335,12 +334,31 @@
       <!-- URLS -->
       <section id="urls" aria-labelledby="urls-heading">
         <h2 id="urls-heading">1. The Three Tests</h2>
-        <p class="lead">Read left to right. The live page is the control. The red side is the page we still have to ship. No shared variation URL, no <code class="path">omarproject</code>, and no channel name in the path.</p>
+        <p class="lead">Read left to right. Each live page is a control. All three point at the same variation. No <code class="path">omarproject</code> in the path, and no channel name in the path.</p>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">01</span>
-            <h3>Request Info</h3>
-            <span class="status ok">Enough to read · ~1,600 inquiries in October</span>
+            <h3>Affiliate Search</h3>
+            <span class="status ok">9,457 leads · Nov 1–29</span>
+          </div>
+          <div class="arms">
+            <div class="arm">
+              <span class="arm-k">Control · live now</span>
+              <a class="slug" href="https://www.uagc.edu/success/online-programs-v8" rel="noopener noreferrer">/success/online-programs-v8</a>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="arm variation">
+              <span class="arm-k">Variation · still to ship</span>
+              <span class="slug">/success/request-info-optimized</span>
+            </div>
+          </div>
+          <p class="rename">Primary channel on this page is Affiliate Search. The page also receives other channels.</p>
+        </article>
+        <article class="pair">
+          <div class="pair-head">
+            <span class="idx">02</span>
+            <h3>Display · Facebook</h3>
+            <span class="status ok">1,363 leads · Nov 1–29</span>
           </div>
           <div class="arms">
             <div class="arm">
@@ -350,58 +368,40 @@
             <div class="arrow" aria-hidden="true">→</div>
             <div class="arm variation">
               <span class="arm-k">Variation · still to ship</span>
-              <span class="slug">/success/request-info-op</span>
+              <span class="slug">/success/request-info-optimized</span>
             </div>
           </div>
-          <p class="rename">Rename today’s preview <a class="path" href="https://www.uagc.edu/success/request-info-v5-omarproject" rel="noopener noreferrer">/success/request-info-v5-omarproject</a> and permanently redirect it here.</p>
-        </article>
-        <article class="pair">
-          <div class="pair-head">
-            <span class="idx">02</span>
-            <h3>Degree Programs</h3>
-            <span class="status low">Too small to read · ~6 inquiries in October</span>
-          </div>
-          <div class="arms">
-            <div class="arm">
-              <span class="arm-k">Control · live now</span>
-              <a class="slug" href="https://www.uagc.edu/success/degree-programs-v7" rel="noopener noreferrer">/success/degree-programs-v7</a>
-            </div>
-            <div class="arrow" aria-hidden="true">→</div>
-            <div class="arm variation">
-              <span class="arm-k">Variation · still to ship</span>
-              <span class="slug">/success/degree-programs-op</span>
-            </div>
-          </div>
-          <p class="rename">Rename today’s preview <a class="path" href="https://www.uagc.edu/success/degree-programs-v7-omarproject" rel="noopener noreferrer">/success/degree-programs-v7-omarproject</a> and permanently redirect it here.</p>
+          <p class="rename">Primary channel on this page is Display - Facebook. The page also receives other channels.</p>
         </article>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">03</span>
-            <h3>Online College Courses</h3>
-            <span class="status low">Too small to read · ~23 inquiries in October</span>
+            <h3>Non-Brand Search</h3>
+            <span class="status ok">608 leads · Nov 1–29</span>
           </div>
           <div class="arms">
             <div class="arm">
               <span class="arm-k">Control · live now</span>
-              <a class="slug" href="https://www.uagc.edu/success/online-college-courses-v5" rel="noopener noreferrer">/success/online-college-courses-v5</a>
+              <a class="slug" href="https://www.uagc.edu/success/online-programs-v7" rel="noopener noreferrer">/success/online-programs-v7</a>
             </div>
             <div class="arrow" aria-hidden="true">→</div>
             <div class="arm variation">
               <span class="arm-k">Variation · still to ship</span>
-              <span class="slug">/success/online-college-courses-op</span>
+              <span class="slug">/success/request-info-optimized</span>
             </div>
           </div>
-          <p class="rename">Rename today’s preview <a class="path" href="https://www.uagc.edu/success/online-college-courses-v5-omarproject" rel="noopener noreferrer">/success/online-college-courses-v5-omarproject</a> and permanently redirect it here.</p>
+          <p class="rename">Primary channel on this page is Non-Brand Search. The page also receives other channels.</p>
         </article>
         <div class="note">
-          <strong>Not in this test:</strong> <span class="path">online-programs-v8</span> and <span class="path">online-programs-v7</span>.
+          Rename today’s preview <a class="path" href="https://www.uagc.edu/success/request-info-v5-omarproject" rel="noopener noreferrer">/success/request-info-v5-omarproject</a> to <span class="path">/success/request-info-optimized</span> and permanently redirect the preview there.
+          <strong>Not in this test:</strong> <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span>.
         </div>
       </section>
 
       <!-- WIN -->
       <section id="win" aria-labelledby="win-heading">
         <h2 id="win-heading">2. How We Decide a Winner</h2>
-        <p class="lead">The <span class="path">-op</span> pages are fuller on purpose. They may get fewer inquiries and more applications. Judge the test on applications and decisions, not on CPL.</p>
+        <p class="lead">The optimized page is fuller on purpose. It may get fewer inquiries and more applications. Judge each channel on applications and decisions, not on CPL. Read the three channels separately.</p>
         <div class="kpi-row">
           <div class="kpi primary">
             <div class="k">Primary KPI</div>
@@ -420,76 +420,124 @@
 
       <!-- BASELINE -->
       <section id="baseline" aria-labelledby="baseline-heading">
-        <h2 id="baseline-heading">3. October Numbers</h2>
-        <p class="lede">Rounded. The last column covers August through October, so you can see where the traffic actually comes from.</p>
+        <h2 id="baseline-heading">3. November Volume</h2>
+        <p class="lede">Leads on the three control pages, November 1–29, 2026. The channel column is the page’s primary channel. Each page also receives other channels, so the lead count is the page, not the channel total.</p>
         <div class="wide-scroll">
         <table class="numbers">
           <thead>
             <tr>
               <th scope="col">Control</th>
-              <th class="num" scope="col">Inquiry</th>
-              <th class="num" scope="col">App started</th>
-              <th class="num" scope="col">App-start %</th>
-              <th class="num" scope="col">14-day decisions</th>
-              <th class="num" scope="col">14-day rate</th>
-              <th class="num" scope="col">Enrolls</th>
-              <th scope="col">Main traffic (August–October)</th>
+              <th scope="col">Primary channel</th>
+              <th class="num" scope="col">Leads</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <td><a class="path" href="https://www.uagc.edu/success/online-programs-v8" rel="noopener noreferrer">/success/online-programs-v8</a></td>
+              <td>Affiliate Search</td>
+              <td class="num">9,457</td>
+            </tr>
+            <tr>
               <td><a class="path" href="https://www.uagc.edu/success/request-info-v5" rel="noopener noreferrer">/success/request-info-v5</a></td>
-              <td class="num">~1,600</td><td class="num">~140</td><td class="num">~9%</td>
-              <td class="num">~18</td><td class="num">~1%</td><td class="num">~4</td>
-              <td>Facebook (~3,100) + Google Display (~1,900)</td>
+              <td>Display - Facebook</td>
+              <td class="num">1,363</td>
             </tr>
             <tr>
-              <td><a class="path" href="https://www.uagc.edu/success/degree-programs-v7" rel="noopener noreferrer">/success/degree-programs-v7</a></td>
-              <td class="num">~6</td><td class="num">0</td><td class="num">—</td>
-              <td class="num">0</td><td class="num">—</td><td class="num">0</td>
-              <td>Affiliate search (~23)</td>
-            </tr>
-            <tr>
-              <td><a class="path" href="https://www.uagc.edu/success/online-college-courses-v5" rel="noopener noreferrer">/success/online-college-courses-v5</a></td>
-              <td class="num">~23</td><td class="num">~10</td><td class="num">~43%</td>
-              <td class="num">~2</td><td class="num">~9%</td><td class="num">0</td>
-              <td>Non-brand search (~110)</td>
+              <td><a class="path" href="https://www.uagc.edu/success/online-programs-v7" rel="noopener noreferrer">/success/online-programs-v7</a></td>
+              <td>Non-Brand Search</td>
+              <td class="num">608</td>
             </tr>
           </tbody>
         </table>
         </div>
-        <p class="source">Source: BigQuery vw_lead_extract_details · As of October 31, 2026 · Grain: one inquiry (spam excluded). Inquiry counts are October 1–31, 2026. Main traffic is August–October 2026. App started is the dictionary label. 14-day decision is is_appin_14_days. Enrolls is provisional is_new_enrollment, not New enrollment (final).</p>
+        <p class="source">Source: Explore landing-page view, November 1–29, 2026, month to date, all devices, channel grain. These are leads, not app starts. App-start and 14-day decision for these three URLs still need a pull from BigQuery <span class="path">vw_lead_extract_details</span>.</p>
       </section>
 
       <!-- TRAFFIC -->
       <section id="traffic" aria-labelledby="traffic-heading">
-        <h2 id="traffic-heading">4. Open Decision for Kevin</h2>
-        <p class="lead">Only Request Info has enough visitors to call a winner in 28 days. Degree Programs (~6) and Online College Courses (~23) do not. Pick one of these before launch.</p>
-        <div class="choices">
-          <div class="choice">
-            <div class="k">Option A</div>
-            <p>Point more paid traffic at the degree and online-college-courses pages so all three tests can be read.</p>
-          </div>
-          <div class="choice">
-            <div class="k">Option B</div>
-            <p>Leave their traffic as it is. Run them longer, or treat their results as a hint rather than a decision.</p>
-          </div>
+        <h2 id="traffic-heading">4. Why These Three</h2>
+        <p class="lead">The volume is already on these three pages, one main channel each. Leave the ads pointed at the live controls. Optimizely sends half of each control to the optimized page.</p>
+        <div class="note">
+          <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span> stay out. They are template pages, and they are not where these three channels land.
         </div>
       </section>
 
       <!-- PAGE BUILD -->
       <section id="page-build" aria-labelledby="page-build-heading">
-        <h2 id="page-build-heading">5. Page Build for the -op Variations</h2>
+        <h2 id="page-build-heading">5. Page Build for the Variation</h2>
         <div class="panel">
           <h3>What to ship</h3>
           <ul class="checklist">
-            <li><strong>Rename</strong> each <span class="path">*-omarproject</span> preview to its <span class="path">-op</span> path (table above). 301 the old preview to the new path.</li>
-            <li><strong>Keep each page's own layout:</strong> Request Info keeps the full stack; Degree Programs keeps the program explorer; Online College Courses stays lean with the skepticism-buster section.</li>
+            <li><strong>One path:</strong> <span class="path">/success/request-info-optimized</span>. Rename <span class="path">request-info-v5-omarproject</span> to that path and 301 the preview.</li>
+            <li><strong>One layout:</strong> the Request Info stack. All three channels share it. Do not ship a separate degree or online-college-courses variation.</li>
             <li><strong>Treatment:</strong> content-rich Omar module stacks (FAQ / info density). That is the test — not a bare RFI.</li>
             <li><strong>Keep working:</strong> Lead API submit, sourceID / UTM pass-through, consent, thank-you redirect, mobile layout, sticky RFI.</li>
             <li><strong>Do not change mid-test:</strong> path, major module order, or form field set.</li>
             <li><strong>SEO:</strong> paid LPs — <code>noindex</code>; confirm robots/canonical with SEO so test arms don't create indexation noise.</li>
           </ul>
+        </div>
+
+        <h3 id="program-explorer" style="margin-top: 24px;">Program Explorer content</h3>
+        <p class="lead">The optimized page uses the Request Info catalog. Checked November 25, 2026: that catalog and the Degree Programs prototype show the same 57 programs. Online College Courses is not in this test and has no Program Explorer.</p>
+        <div class="callout">
+          <strong>Latest content source:</strong> the program changes Thomas approved on November 24, 2026.
+          That set is six program transitions and four updated 60-credit associate programs.
+          Those ten programs override the older MAC content.
+          Every other program still uses the existing MAC.
+          The prototype and Figma stay the references for layout, behavior, and visual styling.
+        </div>
+        <div class="wide-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Change</th>
+                <th scope="col">Was</th>
+                <th scope="col">On the pages now</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Transition</td>
+                <td>BA in Business Leadership</td>
+                <td>BA in Leadership</td>
+              </tr>
+              <tr>
+                <td>Transition</td>
+                <td>BA in Liberal Arts</td>
+                <td>BA in Applied Liberal Arts</td>
+              </tr>
+              <tr>
+                <td>Transition</td>
+                <td>BA in Psychology</td>
+                <td>BA in Applied Psychology</td>
+              </tr>
+              <tr>
+                <td>Transition</td>
+                <td>BA in Social Science</td>
+                <td>BA in Applied Social Science</td>
+              </tr>
+              <tr>
+                <td>Transition</td>
+                <td>BA in Sociology</td>
+                <td>Removed</td>
+              </tr>
+              <tr>
+                <td>Transition</td>
+                <td>Master of Public Health</td>
+                <td>Master of Professional Studies in Community Health</td>
+              </tr>
+              <tr>
+                <td>60-credit associate</td>
+                <td colspan="2">AA in Business · AA in Early Childhood Education · AA in Military Studies · AA in Organizational Management</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Catalog file: <span class="path">prototypes/src/lib/program-data.ts</span>. Area counts: Business 21, Criminal Justice 4, Education 12, Health Care 8, Information Technology 4, Liberal Arts 3, Social &amp; Behavioral Science 5. Heading copy stays “50+ programs across 7 areas.”</p>
+        <div class="warn">
+          Renamed programs still link to the current live paths (for example Leadership still goes to <span class="path">/online-degrees/bachelors/business-leadership</span>).
+          AA in Military Studies, AA in Organizational Management, and BA in Applied Psychology have no career-path or salary rows in this catalog.
+          The military VA disclaimer is a separate Optimizely experiment. It inserts when one of the listed programs is selected and Military is Yes.
         </div>
       </section>
 
@@ -497,8 +545,11 @@
       <section id="form" aria-labelledby="form-heading">
         <h2 id="form-heading">6. Form Parity</h2>
         <p>
-          Each <span class="path">-op</span> page uses the <strong>same form fields and program options as its control</strong>
-          (including whether Undecided appears). Only the page content changes. Side-by-side field list before launch.
+          One variation URL. The form still has to match the control the visitor came from.
+          Traffic from <span class="path">online-programs-v8</span> does not see Undecided.
+          Traffic from <span class="path">request-info-v5</span> and <span class="path">online-programs-v7</span> does.
+          Do that on the same path. Do not add a second URL named for the channel.
+          Side-by-side field list before launch.
         </p>
       </section>
 
@@ -507,27 +558,34 @@
         <h2 id="optimizely-heading">7. Optimizely Setup</h2>
         <div class="callout">
           Experiment <strong>OP Pages Reskin</strong> (project <span class="path">18792324065</span>, experiment <span class="path">4675402130522112</span>)
-          already targets all three control URLs, 50/50. Three fixes before real traffic sees it:
+          was aimed at request-info-v5, degree-programs-v7, and online-college-courses-v5.
+          Retarget it to the three volume pages before real traffic sees it.
         </div>
         <div class="two-col">
           <div class="panel">
             <h3>Fixes before launch</h3>
             <ol class="checklist">
               <li><strong>Remove the audience gate.</strong> It's limited to the <em>Noble UTM Test 2</em> audience (<span class="path">?noble_test2=true</span>), so only test links see it today.</li>
-              <li><strong>Change the redirect</strong> from adding <span class="path">-omarproject</span> to swapping the version for <span class="path">-op</span> (only after the -op pages return 200):
+              <li><strong>Send all three controls to one path</strong> after <span class="path">/success/request-info-optimized</span> returns 200. Keep the query string and hash:
                 <pre class="code">var path = window.location.pathname.replace(/\/+$/, "");
-return window.location.origin + path.replace(/-v\d+$/, "-op") +
+var controls = [
+  "/success/online-programs-v8",
+  "/success/request-info-v5",
+  "/success/online-programs-v7"
+];
+if (controls.indexOf(path) === -1) return;
+return window.location.origin + "/success/request-info-optimized" +
   window.location.search + window.location.hash;</pre>
               </li>
-              <li><strong>Keep the split at 50/50</strong> and confirm the three control URLs in targeting.</li>
+              <li><strong>Keep the split at 50/50</strong> on each of those three URLs. Remove degree-programs-v7 and online-college-courses-v5 from targeting.</li>
             </ol>
           </div>
           <div class="panel">
             <h3>Rules</h3>
             <ul class="checklist">
               <li>Do <strong>not</strong> also A/B inside Meta Ads Manager or Google Ads — one split, in Optimizely.</li>
-              <li>Ad final URLs stay on the control paths (e.g. Meta stays on <span class="path">request-info-v5</span>) so platforms don't relearn.</li>
-              <li><span class="path">request-info-v5</span> gets Facebook <em>and</em> Google Display traffic — Eric reads results by channel; don't pool.</li>
+              <li>Ad final URLs stay on the three control paths so platforms don't relearn.</li>
+              <li>Read Affiliate Search, Display - Facebook, and Non-Brand Search separately. Don't pool the three pages.</li>
               <li>Optimizely metrics (primary: Mid-Page RFI Submit; plus thank-you views, form steps, header / sticky / apply clicks) are on-page signals only. The win call comes from BigQuery (section 2).</li>
               <li>Soft-build before December 1, 2026. Go live only after the freeze.</li>
             </ul>
@@ -542,25 +600,26 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
           <div class="panel">
             <h3>Page &amp; form</h3>
             <ul class="checklist">
-              <li>□ <span class="path">request-info-op</span>, <span class="path">degree-programs-op</span>, <span class="path">online-college-courses-op</span> resolve 200</li>
-              <li>□ Each <span class="path">*-omarproject</span> preview 301s to its <span class="path">-op</span> path</li>
+              <li>□ <span class="path">request-info-optimized</span> resolves 200</li>
+              <li>□ <span class="path">request-info-v5-omarproject</span> 301s to <span class="path">request-info-optimized</span></li>
               <li>□ Desktop + mobile layout OK on each variation</li>
               <li>□ Content-rich modules present (treatment intact)</li>
               <li>□ Consent / disclosures match production pattern</li>
               <li>□ RFI submit creates CRM / Lead API row</li>
               <li>□ Thank-you redirect works</li>
               <li>□ sourceID + UTM preserved through the redirect and on submit</li>
-              <li>□ Form fields match each control</li>
+              <li>□ v8 traffic on the optimized page has no Undecided; v5 and v7 traffic include it</li>
+              <li>□ The optimized page shows the 57 Program Explorer programs, including the November 24 name and credit changes</li>
             </ul>
           </div>
           <div class="panel">
             <h3>Optimizely &amp; tracking</h3>
             <ul class="checklist">
               <li>□ <em>Noble UTM Test 2</em> audience removed</li>
-              <li>□ Redirect sends each control to its own <span class="path">-op</span> page</li>
+              <li>□ Redirect sends each of the three controls to <span class="path">request-info-optimized</span></li>
               <li>□ 50/50 split</li>
               <li>□ Ad final URLs unchanged (still control paths)</li>
-              <li>□ BQ can distinguish control vs <span class="path">-op</span> landing URL</li>
+              <li>□ BQ can distinguish each control URL from <span class="path">request-info-optimized</span></li>
               <li>□ Contentsquare tagged for qualitative review</li>
               <li>□ No mid-flight destination change without a named window</li>
             </ul>
@@ -576,13 +635,13 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
             <tr><th scope="col">Rule</th><th scope="col">Proposal</th></tr>
           </thead>
           <tbody>
-            <tr><td>Population</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = control or <span class="path">-op</span> URL</td></tr>
+            <tr><td>Population</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = one of the three controls or <span class="path">request-info-optimized</span></td></tr>
             <tr><td>App started</td><td>BQ view definition (portal login AND app started)</td></tr>
             <tr><td>Decisions</td><td><span class="path">is_appin_14_days</span></td></tr>
             <tr><td>Settling window</td><td><strong>Five calendar days</strong> after the test ends, before the final pull</td></tr>
             <tr><td>Duration</td><td><strong>About 28 days</strong> of live traffic</td></tr>
-            <tr><td>Arms</td><td>Each control vs its own <span class="path">-op</span> page — never pool the three pages</td></tr>
-            <tr><td>Channel</td><td><span class="path">request-info-v5</span>: report Facebook and Google Display separately</td></tr>
+            <tr><td>Arms</td><td>Each control vs <span class="path">request-info-optimized</span> — read the three channels separately</td></tr>
+            <tr><td>Channel</td><td>Affiliate Search (v8), Display - Facebook (v5), Non-Brand Search (v7). Don't pool them.</td></tr>
             <tr><td>Contentsquare</td><td>Qualitative only — does not decide win/loss</td></tr>
             <tr><td>Deliverable</td><td>One short scorecard template reused for all three pages</td></tr>
           </tbody>
@@ -599,7 +658,7 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
         <div class="timeline">
           <div class="tl-row freeze">
             <div class="tl-when">Through November 29, 2026</div>
-            <div class="tl-what"><strong>Freeze window.</strong> Kevin is out November 23–27, 2026. No launches. Ship the three <span class="path">-op</span> pages and finish QA offline. Soft Optimizely build only.</div>
+            <div class="tl-what"><strong>Freeze window.</strong> Kevin is out November 23–27, 2026. No launches. Ship <span class="path">request-info-optimized</span> and finish QA offline. Soft Optimizely build only.</div>
           </div>
           <div class="tl-row freeze">
             <div class="tl-when">November 30, 2026</div>
@@ -608,8 +667,7 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
           <div class="tl-row go">
             <div class="tl-when">December 1, 2026</div>
             <div class="tl-what">
-              Remove the audience gate, switch the redirect to <span class="path">-op</span>, go live on all three pages.
-              Degree / OCC traffic per Kevin's decision (section 4).
+              Remove the audience gate, point the three volume pages at <span class="path">request-info-optimized</span>, and go live.
             </div>
           </div>
           <div class="tl-row">
@@ -623,10 +681,10 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
       <section id="owners" aria-labelledby="owners-heading">
         <h2 id="owners-heading">11. Owners</h2>
         <div class="owners">
-          <div><span>-op pages (rename, build, 301s)</span><span>Omar (+ web)</span></div>
+          <div><span>Optimized page (rename, build, 301)</span><span>Omar (+ web)</span></div>
           <div><span>Form parity</span><span>Omar</span></div>
           <div><span>Optimizely experiment</span><span>Omar (+ web)</span></div>
-          <div><span>Traffic to degree / OCC pages</span><span>Kevin</span></div>
+          <div><span>Channel traffic stays on the three controls</span><span>Kevin</span></div>
           <div><span>Measurement + scorecard</span><span>Eric</span></div>
           <div><span>Calendar / freeze</span><span>Kevin</span></div>
           <div><span>SEO robots / canonical check</span><span>Omar + SEO</span></div>
@@ -636,21 +694,17 @@ return window.location.origin + path.replace(/-v\d+$/, "-op") +
       <section aria-labelledby="done-heading">
         <h2 id="done-heading">12. Done When</h2>
         <ul class="checklist">
-          <li>All three <span class="path">-op</span> pages live; Optimizely splitting 50/50 with no audience gate</li>
+          <li><span class="path">request-info-optimized</span> live; Optimizely splitting each of the three controls 50/50 with no audience gate</li>
           <li>About 28 days elapsed, plus a five-day settle</li>
-          <li>Eric scorecard: app-start rate + 14d decision rate, per page, control vs <span class="path">-op</span></li>
+          <li>Eric scorecard: app-start rate + 14d decision rate, per channel, control vs <span class="path">request-info-optimized</span></li>
           <li>Contentsquare notes attached as qualitative only</li>
         </ul>
       </section>
     </main>
 
     <footer>
-      <span>UAGC confidential · November 24, 2026 · Internal, noindex</span>
-      <span>Variations:
-        <span class="path">/request-info-op</span> ·
-        <span class="path">/degree-programs-op</span> ·
-        <span class="path">/online-college-courses-op</span>
-      </span>
+      <span>UAGC confidential · November 30, 2026 · Internal, noindex</span>
+      <span>Variation: <span class="path">/success/request-info-optimized</span></span>
     </footer>
   </article>
 </body>

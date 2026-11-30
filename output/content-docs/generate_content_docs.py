@@ -8,7 +8,9 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.oxml.ns import nsdecls
 from docx.oxml import parse_xml
+import json
 import os
+import subprocess
 
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -583,14 +585,14 @@ def generate_request_info_v5():
     # PROGRAM EXPLORER
     section(doc, "Program Explorer")
     copy(doc, "Discover the Program That\u2019s Right for You", bold=True, size=12)
-    copy(doc, "54+ programs across 8 areas of study \u2014 click any program for career paths, courses, and details.")
-    source(doc, "Prototype catalog count. Live homepage says 50+/over 50. Prefer 50+ unless program audit confirms 54+.", status="outdated", prefer="50+ programs across 8 areas of study")
+    copy(doc, "50+ programs across 7 areas of study \u2014 click any program for career paths, courses, and details.")
+    source(doc, "Live optimized Program Explorer, November 25, 2026. Filter counts show 57 programs. Marketing line stays 50+.", status="verified")
     spacer(doc, 4)
     copy(doc, "Search: Search by program name, career, course, or topic\u2026", italic=True)
     label(doc, "Area Filters")
-    copy(doc, "All Areas \u00b7 Business \u00b7 Accounting & Finance \u00b7 Criminal Justice \u00b7 Education \u00b7 Health Care \u00b7 Information Technology \u00b7 Liberal Arts \u00b7 Social & Behavioral Science")
+    copy(doc, "All Areas \u00b7 Business \u00b7 Criminal Justice \u00b7 Education \u00b7 Health Care \u00b7 Information Technology \u00b7 Liberal Arts \u00b7 Social & Behavioral Science")
     label(doc, "Bottom Bar")
-    copy(doc, "54+ programs \u00b7 All WSCUC accredited \u00b7 $0 application fee \u00b7 No obligation")
+    copy(doc, "50+ programs \u00b7 UAGC is WSCUC Accredited \u00b7 $0 application fee \u00b7 No obligation")
     label(doc, "Expanded Program CTA")
     copy(doc, "View Full Program Details")
     copy(doc, "$0 application fee \u00b7 No obligation to enroll", italic=True, size=9.5)
@@ -875,16 +877,16 @@ def generate_degree_programs_v7():
     # PROGRAM EXPLORER
     section(doc, "Program Explorer")
     copy(doc, "Discover the Program That\u2019s Right for You", bold=True, size=12)
-    copy(doc, "53+ programs across 8 areas of study \u2014 click any program for career paths, courses, and details.")
-    source(doc, "Prototype count. Live prefers 50+. Align to audited program list.", status="outdated", prefer="50+ programs across 8 areas of study")
+    copy(doc, "50+ programs across 7 areas of study \u2014 click any program for career paths, courses, and details.")
+    source(doc, "Live optimized Program Explorer, November 25, 2026. Filter counts show 57 programs. Marketing line stays 50+.", status="verified")
     spacer(doc, 4)
     copy(doc, "Search: Search by program name, career, course, or topic\u2026", italic=True)
     label(doc, "Area Filters")
-    copy(doc, "All Areas \u00b7 Business \u00b7 Accounting & Finance \u00b7 Criminal Justice \u00b7 Education \u00b7 Health Care \u00b7 Information Technology \u00b7 Liberal Arts \u00b7 Social & Behavioral Science")
+    copy(doc, "All Areas \u00b7 Business \u00b7 Criminal Justice \u00b7 Education \u00b7 Health Care \u00b7 Information Technology \u00b7 Liberal Arts \u00b7 Social & Behavioral Science")
     label(doc, "Level Filters")
     copy(doc, "All Levels \u00b7 Associate\u2019s \u00b7 Bachelor\u2019s \u00b7 Master\u2019s \u00b7 Doctoral")
     label(doc, "Bottom Bar")
-    copy(doc, "53+ programs \u00b7 All WSCUC accredited \u00b7 $0 application fee \u00b7 No obligation")
+    copy(doc, "50+ programs \u00b7 UAGC is WSCUC Accredited \u00b7 $0 application fee \u00b7 No obligation")
     label(doc, "Expanded Program CTA")
     copy(doc, "View Full Program Details")
     copy(doc, "$0 application fee \u00b7 No obligation to enroll", italic=True, size=9.5)
@@ -1284,9 +1286,104 @@ def generate_online_college_courses_v5():
     print(f"  \u2713 {path}")
 
 
+AREA_LABELS = {
+    "business": "Business",
+    "criminal-justice": "Criminal Justice",
+    "education": "Education",
+    "health-care": "Health Care",
+    "information-technology": "Information Technology",
+    "liberal-arts": "Liberal Arts",
+    "social-behavioral": "Social & Behavioral Science",
+}
+
+LEVEL_ABBR = {
+    "Associate's": "AA",
+    "Bachelor's": "BA/BS",
+    "Master's": "MA/MS",
+    "Doctoral": "PhD",
+}
+
+
+def load_enriched_programs():
+    """Read ENRICHED_PROGRAMS from the prototype catalog."""
+    catalog = os.path.normpath(
+        os.path.join(OUTPUT_DIR, "..", "..", "prototypes", "src", "lib", "program-data.ts")
+    )
+    script = r"""
+const fs = require("fs");
+const ts = fs.readFileSync(process.argv[1], "utf8");
+const start = ts.indexOf("export const ENRICHED_PROGRAMS");
+const open = ts.indexOf("= [", start);
+if (open < 0) throw new Error("ENRICHED_PROGRAMS array not found");
+const arrayStart = open + 2;
+let depth = 0;
+let end = 0;
+for (let i = arrayStart; i < ts.length; i++) {
+  if (ts[i] === "[") depth++;
+  else if (ts[i] === "]") {
+    depth--;
+    if (depth === 0) { end = i + 1; break; }
+  }
+}
+process.stdout.write(JSON.stringify(eval(ts.slice(arrayStart, end))));
+"""
+    raw = subprocess.check_output(["node", "-e", script, catalog], text=True)
+    return json.loads(raw)
+
+
+def generate_program_finder():
+    programs = load_enriched_programs()
+    doc = setup_doc(
+        "Program Finder — Accordion Content",
+        "Shared by /success/request-info-v5 and /success/degree-programs-v7",
+    )
+    copy(
+        doc,
+        f"{len(programs)} programs from program-data.ts, in list order. Each block mirrors the expanded Details panel.",
+    )
+    copy(
+        doc,
+        "Layout per program: Name + level + area → Description → Focus areas → Quick Facts → Career Paths → Sample Courses → Footer CTA",
+    )
+
+    for index, program in enumerate(programs, start=1):
+        doc.add_heading(f"{index}. {program['name']}", level=2)
+        area = AREA_LABELS.get(program["area"], program["area"])
+        abbr = LEVEL_ABBR.get(program["level"], program["level"])
+        copy(doc, f"{abbr}   {area}   ·   {program['level']}")
+        copy(doc, program["description"])
+        focus = program.get("focusAreas") or []
+        if focus:
+            copy(doc, "Focus areas: " + "  |  ".join(focus))
+        copy(doc, "QUICK FACTS")
+        copy(doc, "Upcoming Starts: [computed start dates — same for all programs on page]")
+        copy(doc, f"Credits: {program['credits']}")
+        copy(doc, f"Duration: {program['duration']}")
+        copy(doc, f"Format: {program['format']}")
+        for item in program.get("accreditations") or []:
+            copy(doc, f"Accreditation: {item}")
+        copy(doc, "CAREER PATHS")
+        for career in program.get("careerPaths") or []:
+            salary = career.get("salaryRange") or ""
+            copy(doc, f"{career['title']}  {salary}".rstrip())
+        copy(doc, "Salary ranges are national medians and vary by location and experience.")
+        copy(doc, "SAMPLE COURSES")
+        for course in program.get("sampleCourses") or []:
+            bullet(doc, course)
+        copy(doc, "FOOTER")
+        copy(doc, f"View Full Program Details → https://www.uagc.edu{program['href']}")
+        copy(doc, "$0 application fee  ·  No obligation to enroll")
+        copy(doc, "—" * 55)
+
+    path = os.path.join(OUTPUT_DIR, "program-finder-content.docx")
+    doc.save(path)
+    print(f"  ✓ {path}")
+
+
 if __name__ == "__main__":
     print("Generating content documents...\n")
     generate_request_info_v5()
     generate_degree_programs_v7()
     generate_online_college_courses_v5()
+    generate_program_finder()
     print(f"\nDone. Files in: {OUTPUT_DIR}")
