@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omar Project (OP) Landing Page Test — Developer Setup Brief | UAGC</title>
-<meta name="description" content="Developer setup brief for the Omar Project landing page test: online-programs-v8, request-info-v5, and online-programs-v7 against one optimized page. URLs, baseline, page build, Optimizely, measurement, QA, calendar.">
+<meta name="description" content="Developer setup brief for the Omar Project landing page test: online-programs-v8 and request-info-v5 against request-info-optimized, and online-programs-v7 against online-programs-optimized.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="UAGC Project Groundwork">
 <meta name="theme-color" content="#0C234B">
@@ -27,7 +27,8 @@
     "https://www.uagc.edu/success/online-programs-v8",
     "https://www.uagc.edu/success/request-info-v5",
     "https://www.uagc.edu/success/online-programs-v7",
-    "https://www.uagc.edu/success/request-info-optimized"
+    "https://www.uagc.edu/success/request-info-optimized",
+    "https://www.uagc.edu/success/online-programs-optimized"
   ],
   "inLanguage": "en-US"
 }
@@ -301,12 +302,13 @@
   <article class="page">
     <header>
       <p class="eyebrow">University of Arizona Global Campus · Developer setup brief</p>
-      <h1>Three Channel Pages, One Optimized Version</h1>
+      <h1>Three Channel Pages, Two Optimized Versions</h1>
       <p class="asof">As of November 30, 2026 · Confidential</p>
       <p class="subhead">
         Test the three live pages that already have volume, one per channel.
-        All three use the same variation: <code>/success/request-info-optimized</code>.
-        Omar owns the page and Optimizely. Kevin owns traffic. Eric locks the scorecard.
+        Affiliate and Facebook use <code>/success/request-info-optimized</code>.
+        Non-brand search uses <code>/success/online-programs-optimized</code>.
+        Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
       </p>
       <div class="facts" aria-label="Brief summary">
         <div class="fact"><span class="k">How long</span><span class="v">About 28 days</span></div>
@@ -334,7 +336,7 @@
       <!-- URLS -->
       <section id="urls" aria-labelledby="urls-heading">
         <h2 id="urls-heading">1. The Three Tests</h2>
-        <p class="lead">Read left to right. Each live page is a control. All three point at the same variation. No <code class="path">omarproject</code> in the path, and no channel name in the path.</p>
+        <p class="lead">Read left to right. Each live page is a control. Affiliate and Facebook share one variation. Non-brand search has its own. No <code class="path">omarproject</code> in the path, and no channel name in the path.</p>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">01</span>
@@ -387,7 +389,7 @@
             <div class="arrow" aria-hidden="true">→</div>
             <div class="arm variation">
               <span class="arm-k">Variation · still to ship</span>
-              <span class="slug">/success/request-info-optimized</span>
+              <span class="slug">/success/online-programs-optimized</span>
             </div>
           </div>
           <p class="rename">Primary channel on this page is Non-Brand Search. The page also receives other channels.</p>
@@ -401,7 +403,7 @@
       <!-- WIN -->
       <section id="win" aria-labelledby="win-heading">
         <h2 id="win-heading">2. How We Decide a Winner</h2>
-        <p class="lead">The optimized page is fuller on purpose. It may get fewer inquiries and more applications. Judge each channel on applications and decisions, not on CPL. Read the three channels separately.</p>
+        <p class="lead">The optimized pages are fuller on purpose. They may get fewer inquiries and more applications. Judge each channel on applications and decisions, not on CPL. Read the three channels separately.</p>
         <div class="kpi-row">
           <div class="kpi primary">
             <div class="k">Primary KPI</div>
@@ -456,7 +458,7 @@
       <!-- TRAFFIC -->
       <section id="traffic" aria-labelledby="traffic-heading">
         <h2 id="traffic-heading">4. Why These Three</h2>
-        <p class="lead">The volume is already on these three pages, one main channel each. Leave the ads pointed at the live controls. Optimizely sends half of each control to the optimized page.</p>
+        <p class="lead">The volume is already on these three pages, one main channel each. Leave the ads pointed at the live controls. Optimizely sends half of each control to its variation.</p>
         <div class="note">
           <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span> stay out. They are template pages, and they are not where these three channels land.
         </div>
@@ -464,12 +466,13 @@
 
       <!-- PAGE BUILD -->
       <section id="page-build" aria-labelledby="page-build-heading">
-        <h2 id="page-build-heading">5. Page Build for the Variation</h2>
+        <h2 id="page-build-heading">5. Page Build for the Variations</h2>
         <div class="panel">
           <h3>What to ship</h3>
           <ul class="checklist">
-            <li><strong>One path:</strong> <span class="path">/success/request-info-optimized</span>. Rename <span class="path">request-info-v5-omarproject</span> to that path and 301 the preview.</li>
-            <li><strong>One layout:</strong> the Request Info stack. All three channels share it. Do not ship a separate degree or online-college-courses variation.</li>
+            <li><strong>Request Info path:</strong> <span class="path">/success/request-info-optimized</span> for affiliate and Facebook. Rename <span class="path">request-info-v5-omarproject</span> to that path and 301 the preview.</li>
+            <li><strong>Online Programs path:</strong> <span class="path">/success/online-programs-optimized</span> for non-brand search (<span class="path">online-programs-v7</span>). Keep that page’s own layout.</li>
+            <li><strong>Leave out</strong> a separate degree or online-college-courses variation.</li>
             <li><strong>Treatment:</strong> content-rich Omar module stacks (FAQ / info density). That is the test — not a bare RFI.</li>
             <li><strong>Keep working:</strong> Lead API submit, sourceID / UTM pass-through, consent, thank-you redirect, mobile layout, sticky RFI.</li>
             <li><strong>Do not change mid-test:</strong> path, major module order, or form field set.</li>
@@ -478,7 +481,7 @@
         </div>
 
         <h3 id="program-explorer" style="margin-top: 24px;">Program Explorer content</h3>
-        <p class="lead">The optimized page uses the Request Info catalog. Checked November 25, 2026: that catalog and the Degree Programs prototype show the same 57 programs. Online College Courses is not in this test and has no Program Explorer.</p>
+        <p class="lead"><span class="path">request-info-optimized</span> uses the Request Info catalog. Checked November 25, 2026: that catalog and the Degree Programs prototype show the same 57 programs. Online College Courses is not in this test and has no Program Explorer.</p>
         <div class="callout">
           <strong>Latest content source:</strong> the program changes Thomas approved on November 24, 2026.
           That set is six program transitions and four updated 60-credit associate programs.
@@ -545,10 +548,10 @@
       <section id="form" aria-labelledby="form-heading">
         <h2 id="form-heading">6. Form Parity</h2>
         <p>
-          One variation URL. The form still has to match the control the visitor came from.
-          Traffic from <span class="path">online-programs-v8</span> does not see Undecided.
-          Traffic from <span class="path">request-info-v5</span> and <span class="path">online-programs-v7</span> does.
+          <span class="path">request-info-optimized</span> serves affiliate and Facebook.
+          Affiliate traffic on that page does not see Undecided. Facebook traffic does.
           Do that on the same path. Do not add a second URL named for the channel.
+          <span class="path">online-programs-optimized</span> matches the <span class="path">online-programs-v7</span> form, including Undecided.
           Side-by-side field list before launch.
         </p>
       </section>
@@ -566,15 +569,15 @@
             <h3>Fixes before launch</h3>
             <ol class="checklist">
               <li><strong>Remove the audience gate.</strong> It's limited to the <em>Noble UTM Test 2</em> audience (<span class="path">?noble_test2=true</span>), so only test links see it today.</li>
-              <li><strong>Send all three controls to one path</strong> after <span class="path">/success/request-info-optimized</span> returns 200. Keep the query string and hash:
+              <li><strong>Send each control to its variation</strong> after both optimized paths return 200. Keep the query string and hash:
                 <pre class="code">var path = window.location.pathname.replace(/\/+$/, "");
-var controls = [
-  "/success/online-programs-v8",
-  "/success/request-info-v5",
-  "/success/online-programs-v7"
-];
-if (controls.indexOf(path) === -1) return;
-return window.location.origin + "/success/request-info-optimized" +
+var dest = {
+  "/success/online-programs-v8": "/success/request-info-optimized",
+  "/success/request-info-v5": "/success/request-info-optimized",
+  "/success/online-programs-v7": "/success/online-programs-optimized"
+};
+if (!dest[path]) return;
+return window.location.origin + dest[path] +
   window.location.search + window.location.hash;</pre>
               </li>
               <li><strong>Keep the split at 50/50</strong> on each of those three URLs. Remove degree-programs-v7 and online-college-courses-v5 from targeting.</li>
@@ -600,7 +603,7 @@ return window.location.origin + "/success/request-info-optimized" +
           <div class="panel">
             <h3>Page &amp; form</h3>
             <ul class="checklist">
-              <li>□ <span class="path">request-info-optimized</span> resolves 200</li>
+              <li>□ <span class="path">request-info-optimized</span> and <span class="path">online-programs-optimized</span> resolve 200</li>
               <li>□ <span class="path">request-info-v5-omarproject</span> 301s to <span class="path">request-info-optimized</span></li>
               <li>□ Desktop + mobile layout OK on each variation</li>
               <li>□ Content-rich modules present (treatment intact)</li>
@@ -608,18 +611,19 @@ return window.location.origin + "/success/request-info-optimized" +
               <li>□ RFI submit creates CRM / Lead API row</li>
               <li>□ Thank-you redirect works</li>
               <li>□ sourceID + UTM preserved through the redirect and on submit</li>
-              <li>□ v8 traffic on the optimized page has no Undecided; v5 and v7 traffic include it</li>
-              <li>□ The optimized page shows the 57 Program Explorer programs, including the November 24 name and credit changes</li>
+              <li>□ v8 traffic on <span class="path">request-info-optimized</span> has no Undecided; v5 traffic includes it</li>
+              <li>□ <span class="path">online-programs-optimized</span> matches the v7 form, including Undecided</li>
+              <li>□ <span class="path">request-info-optimized</span> shows the 57 Program Explorer programs, including the November 24 name and credit changes</li>
             </ul>
           </div>
           <div class="panel">
             <h3>Optimizely &amp; tracking</h3>
             <ul class="checklist">
               <li>□ <em>Noble UTM Test 2</em> audience removed</li>
-              <li>□ Redirect sends each of the three controls to <span class="path">request-info-optimized</span></li>
+              <li>□ v8 and v5 redirect to <span class="path">request-info-optimized</span>; v7 redirects to <span class="path">online-programs-optimized</span></li>
               <li>□ 50/50 split</li>
               <li>□ Ad final URLs unchanged (still control paths)</li>
-              <li>□ BQ can distinguish each control URL from <span class="path">request-info-optimized</span></li>
+              <li>□ BQ can distinguish each control from its variation URL</li>
               <li>□ Contentsquare tagged for qualitative review</li>
               <li>□ No mid-flight destination change without a named window</li>
             </ul>
@@ -635,12 +639,12 @@ return window.location.origin + "/success/request-info-optimized" +
             <tr><th scope="col">Rule</th><th scope="col">Proposal</th></tr>
           </thead>
           <tbody>
-            <tr><td>Population</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = one of the three controls or <span class="path">request-info-optimized</span></td></tr>
+            <tr><td>Population</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = a control or its variation (<span class="path">request-info-optimized</span> or <span class="path">online-programs-optimized</span>)</td></tr>
             <tr><td>App started</td><td>BQ view definition (portal login AND app started)</td></tr>
             <tr><td>Decisions</td><td><span class="path">is_appin_14_days</span></td></tr>
             <tr><td>Settling window</td><td><strong>Five calendar days</strong> after the test ends, before the final pull</td></tr>
             <tr><td>Duration</td><td><strong>About 28 days</strong> of live traffic</td></tr>
-            <tr><td>Arms</td><td>Each control vs <span class="path">request-info-optimized</span> — read the three channels separately</td></tr>
+            <tr><td>Arms</td><td>v8 and v5 vs <span class="path">request-info-optimized</span>; v7 vs <span class="path">online-programs-optimized</span>. Read the three channels separately.</td></tr>
             <tr><td>Channel</td><td>Affiliate Search (v8), Display - Facebook (v5), Non-Brand Search (v7). Don't pool them.</td></tr>
             <tr><td>Contentsquare</td><td>Qualitative only — does not decide win/loss</td></tr>
             <tr><td>Deliverable</td><td>One short scorecard template reused for all three pages</td></tr>
@@ -658,7 +662,7 @@ return window.location.origin + "/success/request-info-optimized" +
         <div class="timeline">
           <div class="tl-row freeze">
             <div class="tl-when">Through November 29, 2026</div>
-            <div class="tl-what"><strong>Freeze window.</strong> Kevin is out November 23–27, 2026. No launches. Ship <span class="path">request-info-optimized</span> and finish QA offline. Soft Optimizely build only.</div>
+            <div class="tl-what"><strong>Freeze window.</strong> Kevin is out November 23–27, 2026. No launches. Ship <span class="path">request-info-optimized</span> and <span class="path">online-programs-optimized</span> and finish QA offline. Soft Optimizely build only.</div>
           </div>
           <div class="tl-row freeze">
             <div class="tl-when">November 30, 2026</div>
@@ -667,7 +671,7 @@ return window.location.origin + "/success/request-info-optimized" +
           <div class="tl-row go">
             <div class="tl-when">December 1, 2026</div>
             <div class="tl-what">
-              Remove the audience gate, point the three volume pages at <span class="path">request-info-optimized</span>, and go live.
+              Remove the audience gate, point each volume page at its variation, and go live.
             </div>
           </div>
           <div class="tl-row">
@@ -681,7 +685,7 @@ return window.location.origin + "/success/request-info-optimized" +
       <section id="owners" aria-labelledby="owners-heading">
         <h2 id="owners-heading">11. Owners</h2>
         <div class="owners">
-          <div><span>Optimized page (rename, build, 301)</span><span>Omar (+ web)</span></div>
+          <div><span>Optimized pages (rename, build, 301)</span><span>Omar (+ web)</span></div>
           <div><span>Form parity</span><span>Omar</span></div>
           <div><span>Optimizely experiment</span><span>Omar (+ web)</span></div>
           <div><span>Channel traffic stays on the three controls</span><span>Kevin</span></div>
@@ -694,9 +698,9 @@ return window.location.origin + "/success/request-info-optimized" +
       <section aria-labelledby="done-heading">
         <h2 id="done-heading">12. Done When</h2>
         <ul class="checklist">
-          <li><span class="path">request-info-optimized</span> live; Optimizely splitting each of the three controls 50/50 with no audience gate</li>
+          <li><span class="path">request-info-optimized</span> and <span class="path">online-programs-optimized</span> live; Optimizely splitting each of the three controls 50/50 with no audience gate</li>
           <li>About 28 days elapsed, plus a five-day settle</li>
-          <li>Eric scorecard: app-start rate + 14d decision rate, per channel, control vs <span class="path">request-info-optimized</span></li>
+          <li>Eric scorecard: app-start rate + 14d decision rate, per channel, each control vs its variation</li>
           <li>Contentsquare notes attached as qualitative only</li>
         </ul>
       </section>
@@ -704,7 +708,10 @@ return window.location.origin + "/success/request-info-optimized" +
 
     <footer>
       <span>UAGC confidential · November 30, 2026 · Internal, noindex</span>
-      <span>Variation: <span class="path">/success/request-info-optimized</span></span>
+      <span>Variations:
+        <span class="path">/success/request-info-optimized</span> ·
+        <span class="path">/success/online-programs-optimized</span>
+      </span>
     </footer>
   </article>
 </body>
