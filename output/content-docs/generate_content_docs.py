@@ -1386,4 +1386,7 @@ if __name__ == "__main__":
     generate_degree_programs_v7()
     generate_online_college_courses_v5()
     generate_program_finder()
+    # Imported here, not at module top: organic docs import helpers from this file.
+    from generate_organic_content_docs import generate_organic_pages
+    generate_organic_pages()
     print(f"\nDone. Files in: {OUTPUT_DIR}")
