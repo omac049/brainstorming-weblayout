@@ -46,7 +46,7 @@ export function OrganicHomeHero({
   variant = "landing",
   eyebrow = "University of Arizona Global Campus",
   headline,
-  subheadline = "54+ accredited programs — one class at a time, in 5-week courses that fit around your job, your family, and your life.",
+  subheadline = "50+ accredited programs — one class at a time, in 5-week courses that fit around your job, your family, and your life.",
   imageSrc = "/images/homepage-hero-proud.webp",
   imageAlt = "UAGC graduates celebrating at commencement",
   imagePosition = "center 35%",

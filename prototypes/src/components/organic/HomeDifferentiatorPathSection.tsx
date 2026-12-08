@@ -74,7 +74,7 @@ const TAB_CONTENT: Record<TabId, PathCardProps[]> = {
   degrees: [
     {
       icon: BookOpen,
-      title: "54+ Accredited Programs",
+      title: "50+ Accredited Programs",
       description: "Business, Nursing, Education, Health Care, IT, Criminal Justice, and more — associate through doctoral. Many align with professional certifications.",
       href: "/organic/online-degrees",
       linkLabel: "View Online Degrees",

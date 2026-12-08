@@ -47,7 +47,7 @@ const FEATURE_ROWS: FeatureRow[] = [
     icon: Landmark,
     title: "Generous Transfer Credit Policy",
     description:
-      "Up to 90 undergraduate credits accepted from regionally accredited schools. Your previous work counts.",
+      "Transfer approved college credits — including military training, certifications, and prior learning — toward your bachelor's. An advisor reviews your transcripts for free.",
   },
   {
     icon: Users,

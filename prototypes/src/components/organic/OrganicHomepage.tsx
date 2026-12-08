@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: "Will my previous college credits transfer to UAGC?",
     answer:
-      "UAGC accepts up to 90 undergraduate transfer credits from regionally accredited institutions. Credits from military service may also qualify. Advisors complete a free transfer evaluation before you apply — no commitment required.",
+      "UAGC offers a generous transfer credit policy — up to 75% of your bachelor's credits can transfer in. This includes prior learning assessment, military credit evaluation, and professional certifications. An advisor can review your transcripts for free.",
   },
   {
     question: "Is Global Campus an accredited university?",
@@ -60,7 +60,7 @@ const FAQ_ITEMS = [
   {
     question: "How much will a degree cost?",
     answer:
-      "Rates vary by degree level: associate programs from $250/credit, bachelor's from $295/credit, and master's from $485/credit. The application fee is $0, and 86% of students receive some form of financial assistance.",
+      "Undergraduate tuition is $485 per credit and graduate tuition is $625 per credit. Application fee is $0. A typical 3-credit course costs $1,455 for undergrad. 86% of UAGC students receive financial aid or scholarships that reduce out-of-pocket costs significantly.",
   },
   {
     question: "How long does it take to complete a degree?",
@@ -78,7 +78,7 @@ const ADDITIONAL_FAQS = [
   {
     question: "What specific programs does UAGC offer?",
     answer:
-      "UAGC offers 54+ programs across Business, Accounting, Education, Health Care, IT, Criminal Justice, Liberal Arts, and Social & Behavioral Sciences — from associate through doctoral degrees.",
+      "UAGC offers 50+ programs across Business, Education, Health Care, IT, Criminal Justice, Liberal Arts, and Social & Behavioral Science — from associate through doctoral degrees.",
   },
   {
     question: "What financial aid options are available?",

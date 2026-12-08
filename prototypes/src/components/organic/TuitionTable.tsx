@@ -30,20 +30,20 @@ interface AidOption {
 }
 
 const TUITION_DATA: TuitionRow[] = [
-  { level: "Associate Degree", perCredit: "$250", estTotal: "~$30,000" },
-  { level: "Bachelor's Degree", perCredit: "$295", estTotal: "~$35,400" },
+  { level: "Associate Degree", perCredit: "$485", estTotal: "~$29,100" },
+  { level: "Bachelor's Degree", perCredit: "$485", estTotal: "~$58,200" },
   {
-    level: "Military (all levels)",
+    level: "Liberty Grant (undergrad)",
     perCredit: "$250",
     estTotal: "TA eligible",
     highlight: true,
     militaryRate: true,
   },
-  { level: "Master's Degree", perCredit: "$485", estTotal: "~$17,460" },
+  { level: "Master's Degree", perCredit: "$625", estTotal: "~$22,500" },
   {
-    level: "Doctor of Professional Studies",
-    perCredit: "$700",
-    estTotal: "~$42,000",
+    level: "Doctoral programs",
+    perCredit: "Ask an advisor",
+    estTotal: "Varies by program",
   },
 ];
 

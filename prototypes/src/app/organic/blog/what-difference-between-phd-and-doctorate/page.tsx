@@ -32,7 +32,7 @@ export default function PhdVsDoctorateBlogPage() {
           headline="Ready to Lead, Not Just Research?"
           description="UAGC's Doctor of Professional Studies in Organizational Leadership is designed for experienced professionals who want to apply advanced research to real-world challenges — 100% online, in as few as 2.5 years."
           ctaText="Explore the DPS Program"
-          ctaHref="https://www.uagc.edu/online-degrees/doctoral/dps-organizational-leadership"
+          ctaHref="https://www.uagc.edu/online-degrees/doctoral/organizational-leadership"
           variant="business"
         />
       }

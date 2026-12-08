@@ -45,9 +45,9 @@ const DEGREE_CONFIG: Record<
   DegreeLevel,
   { label: string; short: string; credits: number; rate: number }
 > = {
-  associate: { label: "Associate's", short: "Associate", credits: 60, rate: 250 },
-  bachelor: { label: "Bachelor's", short: "Bachelor", credits: 120, rate: 295 },
-  master: { label: "Master's", short: "Master", credits: 36, rate: 485 },
+  associate: { label: "Associate's", short: "Associate", credits: 60, rate: 485 },
+  bachelor: { label: "Bachelor's", short: "Bachelor", credits: 120, rate: 485 },
+  master: { label: "Master's", short: "Master", credits: 36, rate: 625 },
 };
 
 interface AidOption {
@@ -471,11 +471,11 @@ export function CostEstimator({
   );
 
   const config = DEGREE_CONFIG[degreeLevel];
-  const maxTransfer = degreeLevel === "master" ? 12 : 90;
+  const maxTransfer = degreeLevel === "master" ? 9 : 90;
   const clampedTransfer = Math.min(transferCredits, maxTransfer);
 
   const calc = useMemo(() => {
-    const transfer = Math.min(transferCredits, config.credits - 1);
+    const transfer = Math.min(clampedTransfer, config.credits - 1);
     const remaining = config.credits - transfer;
     const fullPrice = config.credits * config.rate;
     const tuition = remaining * config.rate;
@@ -520,7 +520,7 @@ export function CostEstimator({
       hasMilitary,
       savingsPct,
     };
-  }, [transferCredits, selectedAid, config]);
+  }, [clampedTransfer, selectedAid, config]);
 
   const animatedCost = useAnimatedNumber(calc.estimated ?? 0);
   const animatedMonthly = useAnimatedNumber(calc.monthly ?? 0);
@@ -882,7 +882,7 @@ export function CostEstimator({
                 <RangeSlider
                   min={0}
                   max={maxTransfer}
-                  step={5}
+                  step={degreeLevel === "master" ? 1 : 5}
                   value={clampedTransfer}
                   onChange={(value) => {
                     setHasAdjustedTransfer(true);

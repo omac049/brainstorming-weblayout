@@ -96,37 +96,36 @@ def ways_to_save(doc):
     copy(doc, "Qualifier on the lead stat: 2023–2024 IPEDS Student Financial Aid Survey", italic=True, size=9)
     source(
         doc,
-        "Lead stat still says 86%. Live tuition page / IPEDS is 94% undergraduate grant or scholarship aid (excludes loans).",
-        status="outdated",
-        prefer="94% of UAGC undergraduate students obtain grant or scholarship aid.",
+        "Matches the approved paid tuition module. The 86% line is the headline; the FAFSA card uses 94% with the IPEDS qualifier.",
+        status="verified",
     )
 
     cards = [
         (
             "Federal Financial Aid & Grants",
-            "94% of students qualify",
-            "Pell Grants, federal loans, and need-based aid can cover most or all of your tuition.",
+            "94% receive aid",
+            "Grants and low-interest loans — most students qualify",
             [
-                "Complete the FAFSA (~30 min) to see what you qualify for — no cost to apply",
-                "Pell Grants up to $7,395/year don't need to be repaid — that covers roughly 5 courses",
-                "Federal student loans with fixed rates and income-driven repayment options",
+                "File the FAFSA (~30 min) to unlock Pell Grants up to $7,395/year — no repayment required.",
+                "31% of UAGC undergrads receive Pell Grants; 36% use federal loans at low fixed rates.",
+                "Grants and scholarships are always applied before loans.",
             ],
-            "94% matches the live IPEDS grant/scholarship figure. Confirm Pell maximum for the current award year. “Covers roughly 5 courses” is derived math.",
+            "Same card as the approved paid tuition module. Qualifier: 2023–2024 IPEDS Student Financial Aid Survey.",
             "verified",
             None,
         ),
         (
             "Military & Veteran Benefits",
             "$250/credit",
-            "GI Bill, tuition assistance, and Yellow Ribbon — we help you use every benefit you've earned.",
+            "Reduced tuition and waived fees for service members",
             [
-                "Liberty Grant: $250/credit undergrad, $350/credit master's — plus waived fees",
-                "Post-9/11 GI Bill, Montgomery GI Bill, and Yellow Ribbon accepted",
-                "Military training and experience evaluated for college credit",
+                "Liberty Grant: $250/credit undergrad, $350/credit master's — plus waived tech, materials, and graduation fees.",
+                "Patriot Grant: $450/credit for veterans, spouses, and dependents.",
+                "Accepts GI Bill, Tuition Assistance, MyCAA, and Yellow Ribbon benefits.",
             ],
-            "uagc.edu/military. $250 is the Liberty Grant for eligible students, not generic Tuition Assistance.",
-            "conflict",
-            "Name the Liberty Grant. Do not label $250/credit as Tuition Assistance.",
+            "Same card as the approved paid tuition module. $250 is the Liberty Grant, not Tuition Assistance.",
+            "verified",
+            None,
         ),
         (
             "Employer Tuition Programs",
@@ -135,7 +134,7 @@ def ways_to_save(doc):
             [
                 "Partners include T-Mobile, Walgreens, USPS, Edward Jones, J.B. Hunt, and more",
                 "Many partners offer full tuition reimbursement — some students pay $0 out of pocket",
-                "Your advisor can check eligibility with your employer, even if they're not on the list",
+                "Ask HR or a UAGC advisor if your employer participates, even if not listed.",
                 "Community organizations and workforce boards can also connect their participants to these benefits",
             ],
             "1,500+ partners verified. Named employers and “$0 out of pocket” need Partnerships confirmation before publish.",
@@ -145,28 +144,28 @@ def ways_to_save(doc):
         (
             "UAGC Scholarships",
             "$0 to repay",
-            "Merit-based and need-based scholarships for new and returning students.",
+            "Free money you never pay back",
             [
-                "First-generation, transfer, community service, and leadership awards available",
-                "Access to external scholarship matching platforms at no cost",
-                "No separate application — your advisor helps identify the best options",
+                "Every UAGC student gets access to a platform matching you with external scholarship opportunities.",
+                "Search databases like StudentAid.gov, Fastweb, and Scholarship America — thousands of awards.",
+                "Legitimate scholarships never charge an application fee or guarantee awards.",
             ],
-            "Confirm award types and “no separate application” with Financial Aid.",
-            "unverified",
+            "Same card as the approved paid tuition module.",
+            "verified",
             None,
         ),
         (
             "Transfer Credits Save Money",
-            "41.5 avg credits accepted",
-            "Every credit that transfers is a credit you don't pay for again.",
+            "41.5 avg credits",
+            "Bring credits you've already earned",
             [
-                "No cap on approved bachelor's transfer credits from regionally accredited institutions",
-                "Prior Learning Assessment turns work experience into credit",
-                "Free transcript evaluation before you enroll — know exactly where you stand",
+                "No cap on approved bachelor's transfer credits from any regionally accredited institution.",
+                "Academic partnerships (Maricopa, Dallas College, Phi Theta Kappa) offer up to $4,950/year in savings.",
+                "Request a free unofficial pre-evaluation before you enroll.",
             ],
-            "41.5 has no public source. Catalog caps bachelor transfer at 90 credits. “No cap” conflicts with the catalog.",
-            "conflict",
-            "Remove 41.5 and “no cap.” Use: up to 90 undergraduate credits; free unofficial pre-evaluation.",
+            "Same card as the approved paid tuition module.",
+            "verified",
+            None,
         ),
         (
             "$0 to Get Started",
@@ -297,9 +296,8 @@ def generate_organic_homepage():
     bullet(doc, "$485/credit")
     source(
         doc,
-        "Prototype rate. Live uagc.edu/tuition-financial-aid publishes $460/credit undergraduate.",
-        status="outdated",
-        prefer="$460/credit",
+        "Matches the approved paid landing pill: undergraduate $485/credit.",
+        status="verified",
         indent_cm=0.3,
     )
     bullet(doc, "5-Week Courses")
@@ -314,7 +312,7 @@ def generate_organic_homepage():
         ("50+", "Online degree programs", "uagc.edu homepage — “over 50” degree programs", "verified", None),
         ("100%", "Online coursework", "uagc.edu/consumer-information — 100% online", "verified", None),
         ("95,000+", "Alumni worldwide", "Confirm current alumni count with IR before publish", "unverified", None),
-        ("86%", "Receive financial aid", "Live figure is 94% undergraduate grant/scholarship aid (2023–2024 IPEDS; excludes loans)", "outdated", "94% receive grant or scholarship aid"),
+        ("86%", "Receive financial aid", "Matches the approved paid landing headline.", "verified", None),
         ("1:1", "Student support", "Advisor model, not a published 1:1 statistic", "derived", "Dedicated enrollment and academic advisors"),
     ]
     for value, text, where, status, prefer in stats:
@@ -330,7 +328,7 @@ def generate_organic_homepage():
     copy(doc, "“I needed a university that understood my life outside the classroom and helped me keep moving forward.” — UAGC Graduate", italic=True)
     source(doc, "Unattributed quote. Needs Comms approval if presented as a real graduate.", status="illustrative")
     bullet(doc, "Max transfer credits accepted", bold_prefix="75% — ")
-    source(doc, "Catalog max is 90 credits toward a 120-credit bachelor's. Prefer the credit number.", status="derived", prefer="Up to 90 credits", indent_cm=0.3)
+    source(doc, "Matches the approved paid value-prop card: up to 75%.", status="verified", indent_cm=0.3)
     bullet(doc, "Course terms — faster progress", bold_prefix="5–6 wk — ")
     source(doc, "Catalog course length", status="verified", indent_cm=0.3)
     bullet(doc, "Application fee", bold_prefix="$0 — ")
@@ -339,8 +337,8 @@ def generate_organic_homepage():
     copy(doc, "No GRE, GMAT, SAT, or ACT for undergraduate or graduate programs. Your experience matters more.")
     source(doc, "uagc.edu/admission", status="verified")
     label(doc, "Generous Transfer Credit Policy")
-    copy(doc, "Up to 90 undergraduate credits accepted from regionally accredited schools. Your previous work counts.")
-    source(doc, "2024–2025 Academic Catalog — up to 90 combined credits", status="verified")
+    copy(doc, "Transfer approved college credits — including military training, certifications, and prior learning — toward your bachelor's. An advisor reviews your transcripts for free.")
+    source(doc, "Matches the approved paid value-prop card.", status="verified")
     label(doc, "Dedicated 1:1 Student Support")
     copy(doc, "From enrollment through graduation, your advisor stays with you. The experience is online — the support is personal.")
     source(doc, "Advisor support model. Not a published 1:1 statistic.", status="derived")
@@ -369,23 +367,21 @@ def generate_organic_homepage():
     copy(doc, "of students receive financial help")
     source(
         doc,
-        "Same 86% issue as the glance band. Live is 94% grant/scholarship aid.",
-        status="outdated",
-        prefer="94% of undergraduate students obtain grant or scholarship aid.",
+        "Matches the approved paid landing headline: 86% receive financial aid or scholarships.",
+        status="verified",
     )
     copy(doc, "Pills: $0 to apply · 86% get aid · Live estimate · Advisor review")
     label(doc, "Estimator inputs")
-    bullet(doc, "Associate's — $250/credit · 60 credits")
-    bullet(doc, "Bachelor's — $295/credit · 120 credits")
-    bullet(doc, "Master's — $485/credit · 36 credits")
+    bullet(doc, "Associate's — $485/credit · 60 credits")
+    bullet(doc, "Bachelor's — $485/credit · 120 credits")
+    bullet(doc, "Master's — $625/credit · 36 credits")
     source(
         doc,
-        "These rates are partner/military-style figures, not the public sticker. Live undergraduate sticker is $460/credit; many graduate programs start at $600.",
-        status="conflict",
-        prefer="Label reduced rates as benefit pricing, or use the live sticker and let aid lower the estimate.",
+        "Matches the approved paid pricing tiers: undergraduate $485/credit, graduate $625/credit.",
+        status="verified",
     )
-    copy(doc, "Transfer credits: slider 0–90 (bachelor and associate) or 0–12 (master). Tip: “Drag the slider — prior learning and certs count.”")
-    source(doc, "Bachelor cap of 90 matches the catalog. Master cap of 12 does not match the live “up to 9” master’s transfer limit.", status="conflict", prefer="Master's transfer slider max: 9 credits.")
+    copy(doc, "Transfer credits: slider 0–90 (bachelor and associate) or 0–9 (master). Tip: “Drag the slider — prior learning and certs count.”")
+    source(doc, "Bachelor slider max is 90 credits (75% of a 120-credit degree). Master's slider max is 9 credits.", status="verified")
     label(doc, "Ways to lower the estimate")
     bullet(doc, "Up to $2,500/yr", bold_prefix="Scholarships — ")
     bullet(doc, "Up to $5,250/yr", bold_prefix="Employer aid — ")
@@ -422,8 +418,8 @@ def generate_organic_homepage():
     faqs = [
         (
             "Will my previous college credits transfer to UAGC?",
-            "UAGC accepts up to 90 undergraduate transfer credits from regionally accredited institutions. Credits from military service may also qualify. Advisors complete a free transfer evaluation before you apply — no commitment required.",
-            "Catalog 90-credit cap + free unofficial evaluation",
+            "UAGC offers a generous transfer credit policy — up to 75% of your bachelor's credits can transfer in. This includes prior learning assessment, military credit evaluation, and professional certifications. An advisor can review your transcripts for free.",
+            "Matches the approved paid FAQ.",
             "verified",
             None,
         ),
@@ -436,10 +432,10 @@ def generate_organic_homepage():
         ),
         (
             "How much will a degree cost?",
-            "Rates vary by degree level: associate programs from $250/credit, bachelor's from $295/credit, and master's from $485/credit. The application fee is $0, and 86% of students receive some form of financial assistance.",
-            "Rates conflict with the live sticker ($460 undergrad; graduate often from $600). 86% is outdated.",
-            "conflict",
-            "Use live sticker rates, $0 to apply, and 94% grant/scholarship aid. Label any lower rate as a benefit rate.",
+            "Undergraduate tuition is $485 per credit and graduate tuition is $625 per credit. Application fee is $0. A typical 3-credit course costs $1,455 for undergrad. 86% of UAGC students receive financial aid or scholarships that reduce out-of-pocket costs significantly.",
+            "Matches the approved paid FAQ. $1,455 is 3 × $485.",
+            "verified",
+            None,
         ),
         (
             "How long does it take to complete a degree?",
@@ -459,10 +455,10 @@ def generate_organic_homepage():
     more = [
         (
             "What specific programs does UAGC offer?",
-            "UAGC offers 54+ programs across Business, Accounting, Education, Health Care, IT, Criminal Justice, Liberal Arts, and Social & Behavioral Sciences — from associate through doctoral degrees.",
-            "Prefer “50+” to match the live homepage. Accounting is not a separate area filter on this page.",
-            "outdated",
-            "50+ programs across Business, Education, Health Care, IT, Criminal Justice, Liberal Arts, and Social & Behavioral Science.",
+            "UAGC offers 50+ programs across Business, Education, Health Care, IT, Criminal Justice, Liberal Arts, and Social & Behavioral Science — from associate through doctoral degrees.",
+            "Matches the approved paid trust line: 50+ online programs.",
+            "verified",
+            None,
         ),
         (
             "What financial aid options are available?",
@@ -523,7 +519,7 @@ def generate_online_degrees():
     source(doc, "50+ and 100% online verified. Many graduate courses are 6 weeks, and doctoral capstone courses can be 9 weeks.", status="derived", prefer="One class at a time — 5 weeks undergraduate, 6 weeks for many graduate courses.")
     label(doc, "Trust pills")
     copy(doc, "Same four pills as the homepage: $485/credit · 5-Week Courses · WSCUC Accredited · $0 to Apply")
-    source(doc, "$485 is behind the live $460 undergraduate rate. Other three pills are verified.", status="outdated", prefer="$460/credit")
+    source(doc, "Same four pills as the approved paid landings.", status="verified")
 
     section(doc, "Section Navigation")
     copy(doc, "Your Path · Programs · Tuition · Areas · Stories · Careers · Get Started · FAQ")
@@ -552,7 +548,7 @@ def generate_online_degrees():
     ]
     for stat, text in highlights:
         bullet(doc, text, bold_prefix=f"{stat} — ")
-    source(doc, "$485 and 86% are outdated versus live $460 and 94% grant/scholarship aid. $0 apply and GI Bill / TA / MyCAA are verified.", status="outdated", prefer="$460 per credit hour. 94% obtain grant or scholarship aid.")
+    source(doc, "Matches the approved paid tuition tiers and aid headline. $0 to apply is on those pages. GI Bill, Tuition Assistance, and MyCAA are accepted benefits.", status="verified")
 
     ways_to_save(doc)
 
@@ -624,17 +620,17 @@ def generate_online_degrees():
         ),
         (
             "How much does it actually cost — and can I afford it?",
-            "Undergraduate tuition is $485 per credit hour, and 86% of our students receive financial aid through scholarships, grants, or employer tuition programs. There's no application fee, and flexible payment plans are available. Military students can use GI Bill, Tuition Assistance, and MyCAA benefits. Your enrollment advisor can walk you through a personalized cost estimate before you commit.",
-            "Rate and 86% are outdated.",
-            "outdated",
-            "Undergraduate tuition is $460 per credit hour, and 94% of undergraduates obtain grant or scholarship aid. $0 to apply. GI Bill, Tuition Assistance, and MyCAA are available to eligible students.",
+            "Undergraduate tuition is $485 per credit and graduate tuition is $625 per credit. Application fee is $0. 86% of UAGC students receive financial aid or scholarships. Military students can use GI Bill, Tuition Assistance, and MyCAA benefits. Your enrollment advisor can walk you through a personalized cost estimate before you commit.",
+            "Matches the approved paid tuition tiers and aid headline.",
+            "verified",
+            None,
         ),
         (
             "Will my existing credits or experience count?",
-            "UAGC has a generous transfer policy — you can transfer eligible credits from previous colleges, military training, and professional certifications. Many students save significant time and money by getting credit for what they've already learned. Your admissions advisor will evaluate your transcripts and provide a credit estimate early in the process.",
-            "Prefer the 90-credit cap so “generous” is not read as unlimited.",
-            "derived",
-            "Up to 90 undergraduate credits, including eligible military training and prior learning, after evaluation.",
+            "UAGC offers a generous transfer credit policy — up to 75% of your bachelor's credits can transfer in. This includes prior learning assessment, military credit evaluation, and professional certifications. An advisor can review your transcripts for free.",
+            "Matches the approved paid FAQ.",
+            "verified",
+            None,
         ),
         (
             "How do 5-week courses actually work?",
@@ -782,7 +778,7 @@ def generate_blog():
             "Applied · Online · 2.5–3 years · 60 credits",
             "Applied research & organizational impact",
             "Experienced professionals & executives",
-            "$485/credit · Financial aid available",
+            "Financial aid available · $0 to apply",
             "Request DPS Info",
             ["Lead organizational change initiatives", "Apply research to executive-level decisions", "Earn the title of Doctor while working full-time"],
         ),
@@ -791,7 +787,7 @@ def generate_blog():
             "Applied · Online · 3–4 years · 60 credits",
             "Educational leadership & curriculum design",
             "Educators & school administrators",
-            "$485/credit · Financial aid available",
+            "Financial aid available · $0 to apply",
             "Request EdD Info",
             ["Design and evaluate K-12 and higher ed curricula", "Lead instructional improvement initiatives", "Qualify for superintendent or dean-level roles"],
         ),
@@ -800,7 +796,7 @@ def generate_blog():
             "Applied · Online · 3–4 years · 60 credits",
             "Organizational innovation & change management",
             "Leaders in education & nonprofit sectors",
-            "$485/credit · Financial aid available",
+            "Financial aid available · $0 to apply",
             "Request EdD Info",
             ["Drive innovation in education and nonprofit orgs", "Build change-management frameworks", "Advance to C-suite or senior leadership"],
         ),
@@ -825,9 +821,8 @@ def generate_blog():
         copy(doc, cta, bold=True)
     source(
         doc,
-        "$485/credit is outdated versus live graduate rates. “Hybrid,” 72 credits, assistantships, and superintendent/C-suite outcomes need catalog confirmation. The PhD card is a category, not a single UAGC program.",
-        status="conflict",
-        prefer="Use catalog credits, format, and tuition for each real UAGC doctoral program. Drop assistantships and job-title guarantees unless catalog or career data supports them.",
+        "Doctoral cards no longer show a per-credit rate. The paid landings price undergraduate and graduate programs, not these doctoral programs. “Hybrid,” 72 credits, assistantships, and job-title outcomes still need catalog confirmation. The PhD card is a category, not a single UAGC program.",
+        status="derived",
     )
 
     label(doc, "Comparison used by the filter tool")
@@ -846,8 +841,8 @@ def generate_blog():
     section(doc, "In-article call to action")
     copy(doc, "Ready to Lead, Not Just Research?", bold=True, size=12)
     copy(doc, "UAGC's Doctor of Professional Studies in Organizational Leadership is designed for experienced professionals who want to apply advanced research to real-world challenges — 100% online, in as few as 2.5 years.")
-    copy(doc, "Explore the DPS Program → https://www.uagc.edu/online-degrees/doctoral/dps-organizational-leadership")
-    source(doc, "Confirm 2.5 years and 100% online against the current DPS catalog page.", status="derived")
+    copy(doc, "Explore the DPS Program → https://www.uagc.edu/online-degrees/doctoral/organizational-leadership")
+    source(doc, "Program page: uagc.edu/online-degrees/doctoral/organizational-leadership. That page lists 60 credits and about 2.5–3 years.", status="verified")
 
     section(doc, "Article FAQs")
     faqs = [

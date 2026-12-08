@@ -340,13 +340,13 @@ export const HUB_FAQ_ITEMS: FAQItem[] = [
     category: "cost",
     question: "How much does it actually cost — and can I afford it?",
     answer:
-      "Undergraduate tuition is $485 per credit hour, and 86% of our students receive financial aid through scholarships, grants, or employer tuition programs. There's no application fee, and flexible payment plans are available. Military students can use GI Bill, Tuition Assistance, and MyCAA benefits. Your enrollment advisor can walk you through a personalized cost estimate before you commit.",
+      "Undergraduate tuition is $485 per credit and graduate tuition is $625 per credit. Application fee is $0. 86% of UAGC students receive financial aid or scholarships. Military students can use GI Bill, Tuition Assistance, and MyCAA benefits. Your enrollment advisor can walk you through a personalized cost estimate before you commit.",
   },
   {
     category: "admissions",
     question: "Will my existing credits or experience count?",
     answer:
-      "UAGC has a generous transfer policy — you can transfer eligible credits from previous colleges, military training, and professional certifications. Many students save significant time and money by getting credit for what they've already learned. Your admissions advisor will evaluate your transcripts and provide a credit estimate early in the process.",
+      "UAGC offers a generous transfer credit policy — up to 75% of your bachelor's credits can transfer in. This includes prior learning assessment, military credit evaluation, and professional certifications. An advisor can review your transcripts for free.",
   },
   {
     category: "format",

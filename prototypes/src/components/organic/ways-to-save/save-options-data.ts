@@ -25,13 +25,12 @@ export const WAYS_TO_SAVE: SaveOption[] = [
     icon: Shield,
     title: "Federal Financial Aid & Grants",
     stat: "94%",
-    statLabel: "of students qualify",
-    summary:
-      "Pell Grants, federal loans, and need-based aid can cover most or all of your tuition.",
+    statLabel: "receive aid",
+    summary: "Grants and low-interest loans — most students qualify",
     details: [
-      "Complete the FAFSA (~30 min) to see what you qualify for — no cost to apply",
-      "Pell Grants up to $7,395/year don't need to be repaid — that covers roughly 5 courses",
-      "Federal student loans with fixed rates and income-driven repayment options",
+      "File the FAFSA (~30 min) to unlock Pell Grants up to $7,395/year — no repayment required.",
+      "31% of UAGC undergrads receive Pell Grants; 36% use federal loans at low fixed rates.",
+      "Grants and scholarships are always applied before loans.",
     ],
     qualifier: "2023–2024 IPEDS Student Financial Aid Survey",
   },
@@ -41,12 +40,11 @@ export const WAYS_TO_SAVE: SaveOption[] = [
     title: "Military & Veteran Benefits",
     stat: "$250",
     statLabel: "/credit",
-    summary:
-      "GI Bill, tuition assistance, and Yellow Ribbon — we help you use every benefit you've earned.",
+    summary: "Reduced tuition and waived fees for service members",
     details: [
-      "Liberty Grant: $250/credit undergrad, $350/credit master's — plus waived fees",
-      "Post-9/11 GI Bill, Montgomery GI Bill, and Yellow Ribbon accepted",
-      "Military training and experience evaluated for college credit",
+      "Liberty Grant: $250/credit undergrad, $350/credit master's — plus waived tech, materials, and graduation fees.",
+      "Patriot Grant: $450/credit for veterans, spouses, and dependents.",
+      "Accepts GI Bill, Tuition Assistance, MyCAA, and Yellow Ribbon benefits.",
     ],
   },
   {
@@ -60,7 +58,7 @@ export const WAYS_TO_SAVE: SaveOption[] = [
     details: [
       "Partners include T-Mobile, Walgreens, USPS, Edward Jones, J.B. Hunt, and more",
       "Many partners offer full tuition reimbursement — some students pay $0 out of pocket",
-      "Your advisor can check eligibility with your employer, even if they're not on the list",
+      "Ask HR or a UAGC advisor if your employer participates, even if not listed.",
       "Community organizations and workforce boards can also connect their participants to these benefits",
     ],
   },
@@ -70,12 +68,11 @@ export const WAYS_TO_SAVE: SaveOption[] = [
     title: "UAGC Scholarships",
     stat: "$0",
     statLabel: "to repay",
-    summary:
-      "Merit-based and need-based scholarships for new and returning students.",
+    summary: "Free money you never pay back",
     details: [
-      "First-generation, transfer, community service, and leadership awards available",
-      "Access to external scholarship matching platforms at no cost",
-      "No separate application — your advisor helps identify the best options",
+      "Every UAGC student gets access to a platform matching you with external scholarship opportunities.",
+      "Search databases like StudentAid.gov, Fastweb, and Scholarship America — thousands of awards.",
+      "Legitimate scholarships never charge an application fee or guarantee awards.",
     ],
   },
   {
@@ -83,13 +80,12 @@ export const WAYS_TO_SAVE: SaveOption[] = [
     icon: DollarSign,
     title: "Transfer Credits Save Money",
     stat: "41.5",
-    statLabel: "avg credits accepted",
-    summary:
-      "Every credit that transfers is a credit you don't pay for again.",
+    statLabel: "avg credits",
+    summary: "Bring credits you've already earned",
     details: [
-      "No cap on approved bachelor's transfer credits from regionally accredited institutions",
-      "Prior Learning Assessment turns work experience into credit",
-      "Free transcript evaluation before you enroll — know exactly where you stand",
+      "No cap on approved bachelor's transfer credits from any regionally accredited institution.",
+      "Academic partnerships (Maricopa, Dallas College, Phi Theta Kappa) offer up to $4,950/year in savings.",
+      "Request a free unofficial pre-evaluation before you enroll.",
     ],
   },
   {
