@@ -302,19 +302,20 @@
   <article class="page">
     <header>
       <p class="eyebrow">University of Arizona Global Campus · Developer setup brief</p>
-      <h1>Three Channel Pages, Two Optimized Versions</h1>
+      <h1>Three Channel Tests, Each in Its Own Platform</h1>
       <p class="asof">As of December 17, 2026 · Confidential</p>
       <p class="subhead">
-        Test the three live pages that already have volume, one per channel.
-        Affiliate and Facebook use <code>/success/request-info-optimized</code>.
-        Non-brand search uses <code>/success/online-programs-optimized</code>.
-        Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
+        Three separate tests, one per channel, matching Kevin’s November 16 brief.
+        Facebook prospecting runs in Optimizely on <code>/success/request-info-v5</code>.
+        Search runs as Google Ads experiments on <code>/success/online-programs-v7</code>.
+        Affiliate runs through Zeta publishers on <code>/success/online-programs-v8</code>, with a variation that has no Undecided.
+        They go live one at a time, Facebook first. Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
       </p>
       <div class="facts" aria-label="Brief summary">
         <div class="fact"><span class="k">How long</span><span class="v">About 28 days</span></div>
         <div class="fact"><span class="k">Then wait</span><span class="v">Five days</span></div>
-        <div class="fact"><span class="k">Variation pages</span><span class="v">Live</span></div>
-        <div class="fact"><span class="k">Optimizely</span><span class="v">Running · 50 / 50</span></div>
+        <div class="fact"><span class="k">Order</span><span class="v">Facebook first</span></div>
+        <div class="fact"><span class="k">Optimizely</span><span class="v">Change requested</span></div>
       </div>
     </header>
 
@@ -323,7 +324,7 @@
         <a href="#urls">The three tests</a>
         <a href="#win">How we win</a>
         <a href="#baseline">November volume</a>
-        <a href="#traffic">Why these three</a>
+        <a href="#traffic">Where each test runs</a>
         <a href="#page-build">What to build</a>
         <a href="#program-explorer">Program Explorer</a>
         <a href="#optimizely">Optimizely</a>
@@ -336,7 +337,7 @@
       <!-- URLS -->
       <section id="urls" aria-labelledby="urls-heading">
         <h2 id="urls-heading">1. The Three Tests</h2>
-        <p class="lead">Read left to right. Each live page is a control. Affiliate and Facebook share one variation. Non-brand search has its own. No <code class="path">omarproject</code> in the path, and no channel name in the path.</p>
+        <p class="lead">Read left to right. Each live page is a control. Each channel is its own test, run in the platform that fits it, and read on its own. No <code class="path">omarproject</code> in the path.</p>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">01</span>
@@ -350,11 +351,11 @@
             </div>
             <div class="arrow" aria-hidden="true">→</div>
             <div class="arm variation">
-              <span class="arm-k">Variation · live</span>
-              <a class="slug" href="https://www.uagc.edu/success/request-info-optimized" rel="noopener noreferrer">/success/request-info-optimized</a>
+              <span class="arm-k">Variation · to build</span>
+              <span class="slug">Copy of the optimized Request Info page without Undecided</span>
             </div>
           </div>
-          <p class="rename">Primary channel on this page is Affiliate Search. The page also receives other channels.</p>
+          <p class="rename">Runs through Zeta publishers, who get both URLs and test them on their side, biggest publishers first. Last wave, once the no-Undecided page is live. Not in Optimizely.</p>
         </article>
         <article class="pair">
           <div class="pair-head">
@@ -373,12 +374,12 @@
               <a class="slug" href="https://www.uagc.edu/success/request-info-optimized" rel="noopener noreferrer">/success/request-info-optimized</a>
             </div>
           </div>
-          <p class="rename">Primary channel on this page is Display - Facebook. The page also receives other channels.</p>
+          <p class="rename">Runs in Optimizely, 50/50, for the Facebook prospecting campaigns only. Google Discovery and Display traffic on this page stays out. Not an A/B test inside Meta. First wave.</p>
         </article>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">03</span>
-            <h3>Non-Brand Search</h3>
+            <h3>Search · Brand and Non-Brand</h3>
             <span class="status ok">608 leads · Nov 1–29</span>
           </div>
           <div class="arms">
@@ -392,7 +393,7 @@
               <a class="slug" href="https://www.uagc.edu/success/online-programs-optimized" rel="noopener noreferrer">/success/online-programs-optimized</a>
             </div>
           </div>
-          <p class="rename">Primary channel on this page is Non-Brand Search. The page also receives other channels.</p>
+          <p class="rename">Runs as Google Ads Drafts &amp; Experiments, with brand and non-brand as separate experiments. The experiment arm’s final URL is the variation. Performance Max stays out of version 1. Not in Optimizely.</p>
         </article>
         <div class="note">
           The old preview <a class="path" href="https://www.uagc.edu/success/request-info-v5-omarproject" rel="noopener noreferrer">/success/request-info-v5-omarproject</a> now permanently redirects to <span class="path">/success/request-info-optimized</span>. Checked December 17, 2026.
@@ -457,8 +458,13 @@
 
       <!-- TRAFFIC -->
       <section id="traffic" aria-labelledby="traffic-heading">
-        <h2 id="traffic-heading">4. Why These Three</h2>
-        <p class="lead">The volume is already on these three pages, one main channel each. Leave the ads pointed at the live controls. Optimizely sends half of each control to its variation.</p>
+        <h2 id="traffic-heading">4. Where Each Test Runs</h2>
+        <p class="lead">The volume is already on these three pages, one main channel each. Each channel runs where it does the least harm and shows the most.</p>
+        <ul class="checklist">
+          <li><strong>Facebook in Optimizely:</strong> the last in-platform Facebook A/B test pushed campaigns back into learning and didn’t produce a result.</li>
+          <li><strong>Search in Google Ads:</strong> an in-platform experiment shows auction effects, like quality score and mobile ad rank, not just conversion rate.</li>
+          <li><strong>Affiliate with publishers:</strong> publishers get both URLs and run their own split. Watch for CPL bias, because publishers optimize for lead rate.</li>
+        </ul>
         <div class="note">
           <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span> stay out. They are template pages, and they are not where these three channels land.
         </div>
@@ -470,8 +476,9 @@
         <div class="panel">
           <h3>What to ship</h3>
           <ul class="checklist">
-            <li><strong>Request Info path:</strong> <span class="path">/success/request-info-optimized</span> is live for affiliate and Facebook. The old <span class="path">request-info-v5-omarproject</span> preview now opens that page.</li>
-            <li><strong>Online Programs path:</strong> <span class="path">/success/online-programs-optimized</span> is live for non-brand search (<span class="path">online-programs-v7</span>). Keep that page’s own layout.</li>
+            <li><strong>Request Info path:</strong> <span class="path">/success/request-info-optimized</span> is live for Facebook. The old <span class="path">request-info-v5-omarproject</span> preview now opens that page.</li>
+            <li><strong>Affiliate variation (to build):</strong> a copy of <span class="path">request-info-optimized</span> without Undecided, with the same content-rich body, so it matches <span class="path">online-programs-v8</span>. Its own URL, handed to Zeta.</li>
+            <li><strong>Online Programs path:</strong> <span class="path">/success/online-programs-optimized</span> is live for search (<span class="path">online-programs-v7</span>), used as the Google Ads experiment final URL. Keep that page’s own layout.</li>
             <li><strong>Start dates:</strong> do not promote a class that starts in fewer than 14 days. <strong>Live on both variation pages.</strong> Checked December 17, 2026: both use a 14-day cutoff and show January 5 as Next Class, 19 days out. On December 7 the Request Info page was still on 7 days. The live cutoff also hides a date exactly 14 days out.</li>
             <li><strong>Leave out</strong> a separate degree or online-college-courses variation.</li>
             <li><strong>Treatment:</strong> content-rich Omar module stacks (FAQ / info density). That is the test — not a bare RFI.</li>
@@ -549,11 +556,10 @@
       <section id="form" aria-labelledby="form-heading">
         <h2 id="form-heading">6. Form Parity</h2>
         <p>
-          <span class="path">request-info-optimized</span> serves affiliate and Facebook.
-          Affiliate traffic on that page does not see Undecided. Facebook traffic does.
-          Do that on the same path. Do not add a second URL named for the channel.
-          <span class="path">online-programs-optimized</span> matches the <span class="path">online-programs-v7</span> form, including Undecided.
-          Side-by-side field list is still open. The split is already on.
+          <span class="path">request-info-optimized</span> serves Facebook and keeps Undecided.
+          The affiliate variation is a separate copy without Undecided, so it matches <span class="path">online-programs-v8</span>.
+          <span class="path">online-programs-optimized</span> matches the <span class="path">online-programs-v7</span> form, including Undecided, which is fine for search.
+          Side-by-side field list is still open.
         </p>
       </section>
 
@@ -566,9 +572,15 @@
           Audience is <strong>Everyone</strong>. Split is Original 50% / ExpB 50%.
           URL targeting is simple match, all conditions, trigger immediately, on the three volume pages only.
         </div>
+        <div class="note">
+          <strong>Change requested December 17, 2026 at 3 PM</strong> (to Brian and Anthony, after Kevin agreed):
+          take <span class="path">online-programs-v7</span> and <span class="path">online-programs-v8</span> out of this experiment,
+          and limit the <span class="path">request-info-v5</span> split to the Facebook prospecting campaigns, leaving Google Discovery and Display traffic out.
+          If that can’t be done before the holiday break, pause the whole experiment. Not confirmed yet.
+        </div>
         <div class="two-col">
           <div class="panel">
-            <h3>Checked December 17, 2026</h3>
+            <h3>As launched December 17, 2026 (before the change)</h3>
             <ol class="checklist">
               <li><strong>Audience is Everyone.</strong> <em>Noble UTM Test 2</em> (<span class="path">?noble_test2=true</span>) is in the audience list and is not selected.</li>
               <li><strong>URL conditions</strong> are <span class="path">uagc.edu/success/request-info-v5</span>, <span class="path">uagc.edu/success/online-programs-v7</span>, and <span class="path">uagc.edu/success/online-programs-v8</span>. <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span> are not in the conditions. The saved page API name still says <span class="path">ri__dp__occ</span>.</li>
@@ -588,11 +600,12 @@ return window.location.origin + dest[path] +
           <div class="panel">
             <h3>Rules</h3>
             <ul class="checklist">
-              <li>Do <strong>not</strong> also A/B inside Meta Ads Manager or Google Ads — one split, in Optimizely.</li>
-              <li>Ad final URLs stay on the three control paths so platforms don't relearn.</li>
+              <li>Optimizely runs the Facebook test only. Search runs in Google Ads experiments and affiliate runs with Zeta publishers.</li>
+              <li>Do <strong>not</strong> also A/B the Facebook test inside Meta Ads Manager.</li>
+              <li>Facebook ad final URLs stay on <span class="path">request-info-v5</span> so the platform doesn't relearn.</li>
               <li>Read Affiliate Search, Display - Facebook, and Non-Brand Search separately. Don't pool the three pages.</li>
               <li>Optimizely metrics (primary: Mid-Page RFI Submit; plus thank-you views, form steps, header / sticky / apply clicks) are on-page signals only. The win call comes from BigQuery (section 2).</li>
-              <li>The split is on and the audience gate is off. The 14-day start-date cutoff is live on both variation pages.</li>
+              <li>Target audience: the Facebook prospecting campaigns only. The 14-day start-date cutoff is live on both variation pages.</li>
             </ul>
           </div>
         </div>
@@ -614,7 +627,7 @@ return window.location.origin + dest[path] +
               <li>□ RFI submit creates CRM / Lead API row</li>
               <li>□ Thank-you redirect works</li>
               <li>□ sourceID + UTM preserved through the redirect and on submit</li>
-              <li>□ v8 traffic on <span class="path">request-info-optimized</span> has no Undecided; v5 traffic includes it</li>
+              <li>□ Affiliate variation is live and has no Undecided</li>
               <li>□ <span class="path">online-programs-optimized</span> matches the v7 form, including Undecided</li>
               <li>□ <span class="path">request-info-optimized</span> shows the 57 Program Explorer programs, including the November 24 name and credit changes</li>
             </ul>
@@ -622,10 +635,12 @@ return window.location.origin + dest[path] +
           <div class="panel">
             <h3>Optimizely &amp; tracking</h3>
             <ul class="checklist">
-              <li>☑ Audience is Everyone. <em>Noble UTM Test 2</em> is not selected. Checked December 17, 2026.</li>
-              <li>☑ v8 and v5 redirect to <span class="path">request-info-optimized</span>; v7 redirects to <span class="path">online-programs-optimized</span>. Checked in the live Optimizely script, December 17, 2026.</li>
+              <li>□ Audience limited to the Facebook prospecting campaigns (was Everyone at launch)</li>
+              <li>□ Only <span class="path">request-info-v5</span> left in the URL conditions; v7 and v8 removed</li>
+              <li>□ Google Ads brand and non-brand experiments set up, Performance Max out</li>
+              <li>□ Zeta publishers have both affiliate URLs</li>
               <li>☑ 50/50 split (Original / ExpB). Checked December 17, 2026.</li>
-              <li>□ Ad final URLs unchanged (still control paths)</li>
+              <li>□ Facebook ad final URLs unchanged (still <span class="path">request-info-v5</span>)</li>
               <li>□ BQ can distinguish each control from its variation URL</li>
               <li>□ Contentsquare tagged for qualitative review</li>
               <li>□ No mid-flight destination change without a named window</li>
@@ -647,14 +662,14 @@ return window.location.origin + dest[path] +
             <tr><td>Decisions</td><td><span class="path">is_appin_14_days</span></td></tr>
             <tr><td>Settling window</td><td><strong>Five calendar days</strong> after the test ends, before the final pull</td></tr>
             <tr><td>Duration</td><td><strong>About 28 days</strong> of live traffic</td></tr>
-            <tr><td>Arms</td><td>v8 and v5 vs <span class="path">request-info-optimized</span>; v7 vs <span class="path">online-programs-optimized</span>. Read the three channels separately.</td></tr>
-            <tr><td>Channel</td><td>Affiliate Search (v8), Display - Facebook (v5), Non-Brand Search (v7). Don't pool them.</td></tr>
+            <tr><td>Arms</td><td>Facebook: v5 vs <span class="path">request-info-optimized</span>. Search: v7 vs <span class="path">online-programs-optimized</span>, brand and non-brand read separately. Affiliate: v8 vs the no-Undecided copy, read by publisher.</td></tr>
+            <tr><td>Channel</td><td>Facebook prospecting (v5), Search (v7), Affiliate (v8). Don't pool them.</td></tr>
             <tr><td>Contentsquare</td><td>Qualitative only — does not decide win/loss</td></tr>
             <tr><td>Deliverable</td><td>One short scorecard template reused for all three pages</td></tr>
           </tbody>
         </table>
         <div class="note">
-          The split is already on. Eric still needs to confirm the KPI, the five-day settle, and the page-tagging method.
+          Eric locks the KPI, the five-day settle, and the page-tagging method. CPL is secondary. Each test gets its own 28 days from its own start.
           Source view: <span class="path">vw_lead_extract_details</span>.
         </div>
       </section>
@@ -678,12 +693,20 @@ return window.location.origin + dest[path] +
           <div class="tl-row go">
             <div class="tl-when">December 17, 2026</div>
             <div class="tl-what">
-              OP Pages Reskin published at 11:11 AM and is Running. Audience is Everyone. Split is 50/50 on request-info-v5, online-programs-v7, and online-programs-v8. Variation B redirects are confirmed: v8 and v5 to request-info-optimized, v7 to online-programs-optimized.
+              OP Pages Reskin published at 11:11 AM with all three pages in one Optimizely test, audience Everyone. Kevin flagged that this isn’t his plan. At 3 PM Brian and Anthony were asked to cut it to Facebook prospecting on v5 only, or pause it.
             </div>
           </div>
           <div class="tl-row">
-            <div class="tl-when">After December 17</div>
-            <div class="tl-what">About 28 days of live traffic from this publish, then a five-day settle, then Eric’s scorecard.</div>
+            <div class="tl-when">Wave 1</div>
+            <div class="tl-what">Facebook prospecting in Optimizely on v5. About 28 days from its start, then a five-day settle.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">Waves 2 and 3</div>
+            <div class="tl-what">Google Ads brand experiment, then non-brand, on v7. Dates set with Kevin.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">Wave 4</div>
+            <div class="tl-what">Affiliate through Zeta on v8, once the no-Undecided page is live.</div>
           </div>
         </div>
       </section>
@@ -694,8 +717,10 @@ return window.location.origin + dest[path] +
         <div class="owners">
           <div><span>Optimized pages</span><span>Omar (+ web)</span></div>
           <div><span>Form parity</span><span>Omar</span></div>
-          <div><span>Optimizely experiment</span><span>Omar (+ web)</span></div>
-          <div><span>Channel traffic stays on the three controls</span><span>Kevin</span></div>
+          <div><span>Optimizely experiment (Facebook only)</span><span>Omar (+ web)</span></div>
+          <div><span>Google Ads experiments (brand, non-brand)</span><span>Kevin + search ops</span></div>
+          <div><span>Zeta publishers, two URLs</span><span>Kevin + Madisyn</span></div>
+          <div><span>Affiliate no-Undecided page</span><span>Omar + Anthony</span></div>
           <div><span>Measurement + scorecard</span><span>Eric</span></div>
           <div><span>Calendar / freeze</span><span>Kevin</span></div>
           <div><span>SEO robots / canonical check</span><span>Omar + SEO</span></div>
@@ -705,8 +730,9 @@ return window.location.origin + dest[path] +
       <section aria-labelledby="done-heading">
         <h2 id="done-heading">12. Done When</h2>
         <ul class="checklist">
-          <li>Optimizely is Running at 50/50 on the three controls with audience Everyone. Variation B sends v8 and v5 to <span class="path">request-info-optimized</span> and v7 to <span class="path">online-programs-optimized</span>.</li>
-          <li>About 28 days elapsed, plus a five-day settle</li>
+          <li>Optimizely runs 50/50 on <span class="path">request-info-v5</span> for the Facebook prospecting campaigns only.</li>
+          <li>Google Ads brand and non-brand experiments and the Zeta two-URL test each run their own course.</li>
+          <li>About 28 days per test, plus a five-day settle</li>
           <li>Eric scorecard: app-start rate + 14d decision rate, per channel, each control vs its variation</li>
           <li>Contentsquare notes attached as qualitative only</li>
         </ul>
@@ -717,7 +743,8 @@ return window.location.origin + dest[path] +
       <span>UAGC confidential · December 17, 2026 · Internal, noindex</span>
       <span>Variations:
         <span class="path">/success/request-info-optimized</span> ·
-        <span class="path">/success/online-programs-optimized</span>
+        <span class="path">/success/online-programs-optimized</span> ·
+        affiliate no-Undecided copy (to build)
       </span>
     </footer>
   </article>
