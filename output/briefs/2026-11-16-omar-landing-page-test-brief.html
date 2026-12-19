@@ -309,13 +309,16 @@
         Facebook prospecting runs in Optimizely on <code>/success/request-info-v5</code>.
         Search runs as Google Ads experiments on <code>/success/online-programs-v7</code>.
         Affiliate runs through Zeta publishers on <code>/success/online-programs-v8</code>, with a variation that has no Undecided.
-        They go live one at a time, Facebook first. Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
+        They go live one at a time, Facebook first.
+        <strong>The Facebook test is live.</strong> Six Meta Conversions ads enter on <code>/success/request-info-v5</code>. Half of eligible visitors stay on V5 and half go to <code>/success/request-info-optimized</code>.
+        <strong>Measure from December 17 at 7:35:22 PM Arizona time.</strong>
+        Omar owns the pages and Optimizely. Kevin owns traffic. Eric locks the scorecard.
       </p>
       <div class="facts" aria-label="Brief summary">
         <div class="fact"><span class="k">How long</span><span class="v">About 28 days</span></div>
         <div class="fact"><span class="k">Then wait</span><span class="v">Five days</span></div>
         <div class="fact"><span class="k">Order</span><span class="v">Facebook first</span></div>
-        <div class="fact"><span class="k">Optimizely</span><span class="v">Change requested</span></div>
+        <div class="fact"><span class="k">Optimizely</span><span class="v">V5 only · 50 / 50</span></div>
       </div>
     </header>
 
@@ -337,7 +340,7 @@
       <!-- URLS -->
       <section id="urls" aria-labelledby="urls-heading">
         <h2 id="urls-heading">1. The Three Tests</h2>
-        <p class="lead">Read left to right. Each live page is a control. Each channel is its own test, run in the platform that fits it, and read on its own. No <code class="path">omarproject</code> in the path.</p>
+        <p class="lead">Read left to right. Each live page is a control. Each channel is its own test, run in the platform that fits it, and read on its own. Only the Facebook test is running, and only the six ads in <a href="#optimizely">section 7</a> enter it. No <code class="path">omarproject</code> in the path.</p>
         <article class="pair">
           <div class="pair-head">
             <span class="idx">01</span>
@@ -374,7 +377,7 @@
               <a class="slug" href="https://www.uagc.edu/success/request-info-optimized" rel="noopener noreferrer">/success/request-info-optimized</a>
             </div>
           </div>
-          <p class="rename">Runs in Optimizely, 50/50, for the Facebook prospecting campaigns only. Google Discovery and Display traffic on this page stays out. Not an A/B test inside Meta. First wave.</p>
+          <p class="rename">Runs in Optimizely, 50/50. Live since December 17 for six Conversions2023 prospecting ads only. ASC Brand, retargeting, and Google Discovery and Display traffic on this page stay out. Not an A/B test inside Meta. First wave.</p>
         </article>
         <article class="pair">
           <div class="pair-head">
@@ -459,7 +462,7 @@
       <!-- TRAFFIC -->
       <section id="traffic" aria-labelledby="traffic-heading">
         <h2 id="traffic-heading">4. Where Each Test Runs</h2>
-        <p class="lead">The volume is already on these three pages, one main channel each. Each channel runs where it does the least harm and shows the most.</p>
+        <p class="lead">The volume is already on these three pages, one main channel each. Each channel runs where it does the least harm and shows the most. Facebook ads keep their current destinations. Only qualifying Meta traffic on V5 enters the Optimizely split.</p>
         <ul class="checklist">
           <li><strong>Facebook in Optimizely:</strong> the last in-platform Facebook A/B test pushed campaigns back into learning and didn’t produce a result.</li>
           <li><strong>Search in Google Ads:</strong> an in-platform experiment shows auction effects, like quality score and mobile ad rank, not just conversion rate.</li>
@@ -559,8 +562,23 @@
           <span class="path">request-info-optimized</span> serves Facebook and keeps Undecided.
           The affiliate variation is a separate copy without Undecided, so it matches <span class="path">online-programs-v8</span>.
           <span class="path">online-programs-optimized</span> matches the <span class="path">online-programs-v7</span> form, including Undecided, which is fine for search.
-          Side-by-side field list is still open.
+          Side-by-side field list is still open. Only the V5 split is running.
         </p>
+        <h3>Historical Facebook examples</h3>
+        <p>
+          These are the parameter sets stored on Display - Facebook leads that landed on
+          <span class="path">request-info-v5</span> from November 17 through December 17, 2026.
+          Keep the whole query string through the redirect. Facebook traffic on
+          <span class="path">request-info-optimized</span> still sees Undecided.
+          These shortened examples are for reference only. None qualifies as written. Live Meta links use <span class="path">sourceID=FB2024</span>. With Google Tag Manager enabled, both forms submitted <span class="path">sourceid=FB2024</span> to Salesforce. Blocking the tag manager left the default ED0C27 in an isolated check.
+          Facebook also adds <span class="path">fbclid</span> and a <span class="path">clickid</span>. Keep both. Do not invent a click id.
+        </p>
+        <pre class="code">https://www.uagc.edu/success/request-info-v5/?utm_source=fbig&amp;utm_medium=paid_social&amp;utm_campaign=UAGC_Social_US_N_N_N_Facebook_Prospecting_ASC_Brand_Feb25&amp;sourceid=FB2024&amp;affiliateID=fbig_prospecting_ASC_2024
+
+https://www.uagc.edu/success/request-info-v5/?utm_source=fbig&amp;utm_medium=paid_social&amp;utm_campaign=UAGC_Social_US_N_N_N_Facebook_Prospecting_Conversions2023&amp;sourceid=FB2024&amp;affiliateID=fbig_prospecting_2023
+
+https://www.uagc.edu/success/request-info-v5/?utm_source=fbig&amp;utm_medium=paid_social&amp;utm_campaign=UAGC_Social_US_N_N_N_Facebook_WebsiteConversion_Retargeting&amp;sourceid=FB2024&amp;affiliateID=fbig_retargeting_lpv180_2023</pre>
+        <p class="source">Lead counts for those three sets: 544, 293, and 7. A few leads used <span class="path">utm_source=meta</span> with the same campaigns. <span class="path">utm_vendor</span> was empty. The page also copies every <span class="path">utm_</span> key, plus clickid, alr, adgroup, ad, match, device, c3api, dsaccountid, dsaccounttype, gad_source, gclid, and gclsrc.</p>
       </section>
 
       <!-- OPTIMIZELY -->
@@ -568,33 +586,23 @@
         <h2 id="optimizely-heading">7. Optimizely Setup</h2>
         <div class="callout">
           Experiment <strong>OP Pages Reskin</strong> (project <span class="path">18792324065</span>, experiment <span class="path">4675402130522112</span>)
-          is <strong>Running</strong>. Last published December 17, 2026 at 11:11 AM.
-          Audience is <strong>Everyone</strong>. Split is Original 50% / ExpB 50%.
-          URL targeting is simple match, all conditions, trigger immediately, on the three volume pages only.
+          is <strong>running</strong>. Optimizely published the six-ad split on <strong>December 17, 2026 at 7:01 PM MST</strong> (December 18 at 02:01 UTC).
+          The first rule excluded links with <span class="path">utm_id</span>. Revision 21118 corrected this on <strong>December 17 at 7:35:22 PM MST</strong> (December 18 at 02:35:22 UTC). Start reporting from that correction and verify exposure where possible. Exclude earlier traffic and QA leads.
+          Everyone who matches the V5 rule is eligible. Original gets 50% and ExpB gets 50%.
         </div>
         <div class="note">
           <strong>Change requested December 17, 2026 at 3 PM</strong> (to Brian and Anthony, after Kevin agreed):
           take <span class="path">online-programs-v7</span> and <span class="path">online-programs-v8</span> out of this experiment,
           and limit the <span class="path">request-info-v5</span> split to the Facebook prospecting campaigns, leaving Google Discovery and Display traffic out.
-          If that can’t be done before the holiday break, pause the whole experiment. Not confirmed yet.
+          <strong>Done the same evening, and narrower than asked:</strong> V7 and V8 are out, and only the six Conversions2023 ads listed below enter on V5.
         </div>
         <div class="two-col">
           <div class="panel">
-            <h3>As launched December 17, 2026 (before the change)</h3>
+            <h3>Live rule since December 17, 2026 at 7:35:22 PM MST</h3>
             <ol class="checklist">
-              <li><strong>Audience is Everyone.</strong> <em>Noble UTM Test 2</em> (<span class="path">?noble_test2=true</span>) is in the audience list and is not selected.</li>
-              <li><strong>URL conditions</strong> are <span class="path">uagc.edu/success/request-info-v5</span>, <span class="path">uagc.edu/success/online-programs-v7</span>, and <span class="path">uagc.edu/success/online-programs-v8</span>. <span class="path">degree-programs-v7</span> and <span class="path">online-college-courses-v5</span> are not in the conditions. The saved page API name still says <span class="path">ri__dp__occ</span>.</li>
-              <li><strong>Redirect destinations are confirmed</strong> in the live Optimizely script. ExpB sends v8 and v5 to <span class="path">request-info-optimized</span> and v7 to <span class="path">online-programs-optimized</span>, and keeps the query string and hash. Same map as planned:
-                <pre class="code">var path = window.location.pathname.replace(/\/+$/, "");
-var dest = {
-  "/success/online-programs-v8": "/success/request-info-optimized",
-  "/success/request-info-v5": "/success/request-info-optimized",
-  "/success/online-programs-v7": "/success/online-programs-optimized"
-};
-if (!dest[path]) return;
-return window.location.origin + dest[path] +
-  window.location.search + window.location.hash;</pre>
-              </li>
+              <li><strong>Entry page</strong> is <span class="path">www.uagc.edu/success/request-info-v5</span> with or without the trailing slash. The QA audience restriction is off.</li>
+              <li><strong>Eligible traffic</strong> matches the campaign, source, ad set and ad names below. The rule also accepts <span class="path">utm_id</span>, <span class="path">fbclid</span> and <span class="path">clickid</span> in any order. Each is optional. Unknown parameters, duplicate keys and new ad names are excluded.</li>
+              <li><strong>Original</strong> stays on V5. <strong>ExpB</strong> goes to <span class="path">/success/request-info-optimized</span> with the full query string and fragment.</li>
             </ol>
           </div>
           <div class="panel">
@@ -602,18 +610,38 @@ return window.location.origin + dest[path] +
             <ul class="checklist">
               <li>Optimizely runs the Facebook test only. Search runs in Google Ads experiments and affiliate runs with Zeta publishers.</li>
               <li>Do <strong>not</strong> also A/B the Facebook test inside Meta Ads Manager.</li>
-              <li>Facebook ad final URLs stay on <span class="path">request-info-v5</span> so the platform doesn't relearn.</li>
+              <li>Keep the current Meta destinations. The six ads stay on <span class="path">request-info-v5</span> so the platform doesn't relearn. The four master’s ads and five SocialBehavioral ads land elsewhere.</li>
+              <li>Exclude ASC Brand, retargeting, Google, untagged visits, V7 and V8.</li>
               <li>Read Affiliate Search, Display - Facebook, and Non-Brand Search separately. Don't pool the three pages.</li>
-              <li>Optimizely metrics (primary: Mid-Page RFI Submit; plus thank-you views, form steps, header / sticky / apply clicks) are on-page signals only. The win call comes from BigQuery (section 2).</li>
-              <li>Target audience: the Facebook prospecting campaigns only. The 14-day start-date cutoff is live on both variation pages.</li>
+              <li>Use the BigQuery measures in section 2. Optimizely’s Mid-Page RFI Submit Click recorded zero in earlier traffic. Treat click and thank-you counts as diagnostic only.</li>
+              <li>The 14-day start-date cutoff remains on both variation pages.</li>
             </ul>
           </div>
         </div>
+        <h3>Exact Meta parameters for the six V5 ads</h3>
+        <p>All six require the five shared values below. Match each <span class="path">utm_content</span> value to its listed source and ad set. Check actual incoming names if delivery is lower than expected.</p>
+        <pre class="code" style="overflow-wrap:anywhere">utm_campaign=UAGC_Social_US_N_N_N_Facebook_Prospecting_Conversions2023
+utm_medium=paid_social
+sourceID=FB2024
+affiliateID=fbig_prospecting_2023
+utm_phone=fbig
+
+utm_source=meta
+utm_term=Conversions_Prospecting_UGList_6LAL_02122024
+utm_content=uagc_championyou_prosp-undergrad_static_nn_11.2026
+utm_content=uagc_championyou_prosp-undergrad_video_30sec_11.2026
+utm_content=uagc_championyou_prosp-undergrad_video_15sec_11.2026
+utm_content=uagc_championyou_prosp-undergrad_static_laundrae_11.2026
+
+utm_source=fbig
+utm_term=Conversions_Prospecting_GradList_6LAL_02122024
+utm_content=img_txt_f_grad_earn_carlos_12.18.2025
+utm_content=gif_txt_f_undergrad-grad_experience_template1_02.2025</pre>
       </section>
 
       <!-- QA -->
       <section id="qa" aria-labelledby="qa-heading">
-        <h2 id="qa-heading">8. QA Checklist Before Go-Live</h2>
+        <h2 id="qa-heading">8. Launch QA Checklist</h2>
         <div class="two-col">
           <div class="panel">
             <h3>Page &amp; form</h3>
@@ -621,29 +649,31 @@ return window.location.origin + dest[path] +
               <li>☑ <span class="path">request-info-optimized</span> and <span class="path">online-programs-optimized</span> were live on December 16, 2026</li>
               <li>☑ <span class="path">request-info-v5-omarproject</span> permanently redirects to <span class="path">request-info-optimized</span></li>
               <li>☑ Next Class on both variations hides a start inside 14 days. Checked December 17, 2026.</li>
-              <li>□ Desktop + mobile layout OK on each variation</li>
-              <li>□ Content-rich modules present (treatment intact)</li>
-              <li>□ Consent / disclosures match production pattern</li>
-              <li>□ RFI submit creates CRM / Lead API row</li>
-              <li>□ Thank-you redirect works</li>
-              <li>□ sourceID + UTM preserved through the redirect and on submit</li>
-              <li>□ Affiliate variation is live and has no Undecided</li>
-              <li>□ <span class="path">online-programs-optimized</span> matches the v7 form, including Undecided</li>
-              <li>□ <span class="path">request-info-optimized</span> shows the 57 Program Explorer programs, including the November 24 name and credit changes</li>
+              <li>☑ Desktop and mobile layout OK on each variation. Checked December 17, 2026. Page does not scroll sideways. On a phone the section links sit in a bar you can swipe.</li>
+              <li>☑ Content-rich modules present (treatment intact). Both pages have the program list, tuition, stories, and FAQ.</li>
+              <li>☑ Consent text matches the live v7 form. Checked December 17, 2026.</li>
+              <li>☑ Salesforce recorded two CRM Test Leads, one from V5 and one from ExpB. Both submission IDs matched.</li>
+              <li>☑ Both records show FB2024, <span class="path">fbig_prospecting_2023</span>, Conversions2023 and the expected landing page.</li>
+              <li>□ Verify the thank-you page event separately from CRM receipt.</li>
+              <li>☑ v8 traffic on <span class="path">request-info-optimized</span> has no Undecided. v5 traffic includes it. Checked December 17, 2026, by opening each control.</li>
+              <li>□ Affiliate variation (the separate no-Undecided copy) is live</li>
+              <li>☑ <span class="path">online-programs-optimized</span> matches the v7 form, including Undecided. Same fields and the same degree list.</li>
+              <li>☑ <span class="path">request-info-optimized</span> shows 57 Program Explorer programs, including BA in Leadership and the 60-credit associate updates. Checked December 17, 2026.</li>
             </ul>
           </div>
           <div class="panel">
             <h3>Optimizely &amp; tracking</h3>
             <ul class="checklist">
-              <li>□ Audience limited to the Facebook prospecting campaigns (was Everyone at launch)</li>
-              <li>□ Only <span class="path">request-info-v5</span> left in the URL conditions; v7 and v8 removed</li>
+              <li>☑ Revision 21118 shows a 50/50 split with no QA audience restriction. The six-ad URL rule controls entry (the audience was Everyone at launch).</li>
+              <li>☑ Only <span class="path">request-info-v5</span> is an entry page. V7 and V8 are excluded.</li>
+              <li>☑ All six configured ad URLs entered the live test both with and without <span class="path">utm_id</span>. All 13 out-of-scope examples stayed out.</li>
+              <li>☑ Both paths loaded successfully. Each observed ExpB redirect preserved the query parameters.</li>
+              <li>☑ Google Search still lands on <span class="path">online-programs-v7</span>. Google Display still lands on <span class="path">request-info-v5</span>. Neither account used an optimized URL in the last 7 days. Affiliate and Facebook final URLs are not in those Google accounts.</li>
+              <li>☑ BigQuery <span class="path">vw_lead_extract_details</span> stores landing page, origin page, and signup page, plus source id and UTM fields. The form writes a different URL on each page.</li>
+              <li>☑ Contentsquare tag is on both variation pages. Checked December 17, 2026.</li>
+              <li>☑ Meta destinations stayed unchanged. Record any future targeting changes with a new reporting cutoff.</li>
               <li>□ Google Ads brand and non-brand experiments set up, Performance Max out</li>
               <li>□ Zeta publishers have both affiliate URLs</li>
-              <li>☑ 50/50 split (Original / ExpB). Checked December 17, 2026.</li>
-              <li>□ Facebook ad final URLs unchanged (still <span class="path">request-info-v5</span>)</li>
-              <li>□ BQ can distinguish each control from its variation URL</li>
-              <li>□ Contentsquare tagged for qualitative review</li>
-              <li>□ No mid-flight destination change without a named window</li>
             </ul>
           </div>
         </div>
@@ -657,19 +687,20 @@ return window.location.origin + dest[path] +
             <tr><th scope="col">Rule</th><th scope="col">Proposal</th></tr>
           </thead>
           <tbody>
-            <tr><td>Population</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = a control or its variation (<span class="path">request-info-optimized</span> or <span class="path">online-programs-optimized</span>)</td></tr>
+            <tr><td>Population · Facebook test</td><td>Use the six ad combinations in section 7 from December 17 at 7:35:22 PM MST onward. Exclude spam, QA and duplicate inquiries (<span class="path">rn = 1</span>). Verify the landing, origin and signup pages against the assigned version. Flag ambiguous records separately.</td></tr>
+            <tr><td>Population · search and affiliate tests</td><td>Spam excluded; <span class="path">rn = 1</span>; tagged by landing / origin / signup page = a control or its variation</td></tr>
             <tr><td>App started</td><td>BQ view definition (portal login AND app started)</td></tr>
             <tr><td>Decisions</td><td><span class="path">is_appin_14_days</span></td></tr>
             <tr><td>Settling window</td><td><strong>Five calendar days</strong> after the test ends, before the final pull</td></tr>
             <tr><td>Duration</td><td><strong>About 28 days</strong> of live traffic</td></tr>
-            <tr><td>Arms</td><td>Facebook: v5 vs <span class="path">request-info-optimized</span>. Search: v7 vs <span class="path">online-programs-optimized</span>, brand and non-brand read separately. Affiliate: v8 vs the no-Undecided copy, read by publisher.</td></tr>
-            <tr><td>Channel</td><td>Facebook prospecting (v5), Search (v7), Affiliate (v8). Don't pool them.</td></tr>
+            <tr><td>Arms</td><td>Facebook: V5 vs <span class="path">request-info-optimized</span>, for eligible traffic only. Search: v7 vs <span class="path">online-programs-optimized</span>, brand and non-brand read separately. Affiliate: v8 vs the no-Undecided copy, read by publisher.</td></tr>
+            <tr><td>Channel</td><td>Facebook prospecting (v5), six Conversions2023 ads. Search (v7). Affiliate (v8). Don't pool them, and keep earlier traffic separate.</td></tr>
             <tr><td>Contentsquare</td><td>Qualitative only — does not decide win/loss</td></tr>
-            <tr><td>Deliverable</td><td>One short scorecard template reused for all three pages</td></tr>
+            <tr><td>Deliverable</td><td>One scorecard per test, on the shared channel template. The V5 scorecard comes first.</td></tr>
           </tbody>
         </table>
         <div class="note">
-          Eric locks the KPI, the five-day settle, and the page-tagging method. CPL is secondary. Each test gets its own 28 days from its own start.
+          The six-ad Facebook split is already on. Eric still needs to confirm the KPI, the five-day settle, and the page-tagging method. CPL is secondary. Each test gets its own 28 days from its own start.
           Source view: <span class="path">vw_lead_extract_details</span>.
         </div>
       </section>
@@ -690,15 +721,24 @@ return window.location.origin + dest[path] +
             <div class="tl-when">December 16, 2026</div>
             <div class="tl-what">Both variation URLs were live. The Optimizely split was not on yet.</div>
           </div>
-          <div class="tl-row go">
+          <div class="tl-row">
             <div class="tl-when">December 17, 2026</div>
             <div class="tl-what">
-              OP Pages Reskin published at 11:11 AM with all three pages in one Optimizely test, audience Everyone. Kevin flagged that this isn’t his plan. At 3 PM Brian and Anthony were asked to cut it to Facebook prospecting on v5 only, or pause it.
+              OP Pages Reskin published at 11:11 AM with all three pages in one Optimizely test, audience Everyone. V5 and V8 pointed to request-info-optimized and V7 to online-programs-optimized. Kevin flagged that this isn’t his plan. At 3 PM Brian and Anthony were asked to cut it to Facebook prospecting on v5 only, or pause it. The 3:48 PM version restricted entry to QA.
+              <strong>Earlier traffic.</strong> Exclude both periods from the six-ad comparison.
             </div>
           </div>
+          <div class="tl-row go">
+            <div class="tl-when">December 17, 2026 · MST</div>
+            <div class="tl-what"><strong>Six-ad launch.</strong> Optimizely published the V5-only 50/50 split at 7:01 PM. Revision 21117 carries a 7:02:27 PM timestamp. Exclude this interval from reporting. The original checks missed the extra parameter Meta appends to live links.</div>
+          </div>
           <div class="tl-row">
-            <div class="tl-when">Wave 1</div>
-            <div class="tl-what">Facebook prospecting in Optimizely on v5. About 28 days from its start, then a five-day settle.</div>
+            <div class="tl-when">December 17 · 7:35:22 PM MST</div>
+            <div class="tl-what"><strong>Start reporting here.</strong> Revision 21118 accepts the optional Meta parameter <span class="path">utm_id</span>. The six ads and 50/50 split stayed the same.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">Wave 1 · running</div>
+            <div class="tl-what">Facebook prospecting in Optimizely on v5. About 28 days of live traffic from the six-ad cutoff, then a five-day settle, then Eric’s scorecard.</div>
           </div>
           <div class="tl-row">
             <div class="tl-when">Waves 2 and 3</div>
@@ -730,10 +770,10 @@ return window.location.origin + dest[path] +
       <section aria-labelledby="done-heading">
         <h2 id="done-heading">12. Done When</h2>
         <ul class="checklist">
-          <li>Optimizely runs 50/50 on <span class="path">request-info-v5</span> for the Facebook prospecting campaigns only.</li>
+          <li>Optimizely runs 50/50 on <span class="path">request-info-v5</span> for the six matching Meta prospecting ads only. ExpB redirects to <span class="path">request-info-optimized</span> with tracking intact.</li>
           <li>Google Ads brand and non-brand experiments and the Zeta two-URL test each run their own course.</li>
           <li>About 28 days per test, plus a five-day settle</li>
-          <li>Eric scorecard: app-start rate + 14d decision rate, per channel, each control vs its variation</li>
+          <li>Eric scorecard: app-start rate + 14d decision rate, per channel, each control vs its variation. The first one compares V5 and ExpB within the six-ad population.</li>
           <li>Contentsquare notes attached as qualitative only</li>
         </ul>
       </section>
